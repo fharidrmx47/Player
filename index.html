@@ -404,8 +404,8 @@ mask-image:linear-gradient(to right,rgba(0,0,0,calc(1 - var(--k,0))) 0%,#000 cal
 <label>Pilih Resolusi Video</label>
 <div class="row">
   <button type="button" class="btn-opsi" data-res="sd">SD</button>
-  <button type="button" class="btn-opsi" data-res="hd">HD</button>
-  <button type="button" class="btn-opsi aktif" data-res="fhd">Full HD</button>
+  <button type="button" class="btn-opsi aktif" data-res="hd">HD</button>
+  <button type="button" class="btn-opsi" data-res="fhd">Full HD</button>
 </div>
 
 <label>Pilih Kecepatan FPS</label>
@@ -493,7 +493,7 @@ const btnBatalEkspor = document.getElementById('btnBatalEkspor');
 
 let currentAspect = '9:16';
 let isAir = false;
-let pilihanRes = 'fhd';
+let pilihanRes = 'hd';
 let pilihanFps = 30;
 
 /* ===== GLOW WARNA DARI FOTO ALBUM ===== */
@@ -1508,7 +1508,7 @@ const trackVideo = stream.getVideoTracks()[0];
       'video/webm'
     ];
     const formatDipakai = daftarFormat.find(f => MediaRecorder.isTypeSupported(f));
-    let options = formatDipakai ? { mimeType: formatDipakai, videoBitsPerSecond: 8000000 } : { videoBitsPerSecond: 8000000 };
+    let options = formatDipakai ? { mimeType: formatDipakai, videoBitsPerSecond: ({sd:2500000, hd:5000000}[pilihanRes] || 8000000) } : { videoBitsPerSecond: ({sd:2500000, hd:5000000}[pilihanRes] || 8000000) };
 
     recorder = new MediaRecorder(stream, options);
     recorder.ondataavailable = e => { if(e.data.size > 0) chunks.push(e.data); };
