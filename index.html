@@ -2,46 +2,2104 @@
 <html lang="id">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Sedang Dalam Perbaikan</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fharid Rmx - 4 Version</title>
 <style>
-  :root{--bg:#121019;--teks:#f3f0f8;--redup:#a39db5;--aksen:#b9a4f5;color-scheme:dark}
-  *{box-sizing:border-box;margin:0;padding:0}
-  body{min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;
-    padding:40px 32px;background:var(--bg);color:var(--teks);text-align:center;
-    font-family:system-ui,Roboto,sans-serif}
-  .eq{display:flex;align-items:center;gap:6px;height:90px;margin-bottom:44px}
-  .eq i{width:4px;height:100%;border-radius:4px;background:var(--aksen);
-    transform:scaleY(.15);animation:naik 1.6s ease-in-out infinite alternate}
-  @keyframes naik{to{transform:scaleY(1)}}
-  h1{font-size:1.6rem;font-weight:500;line-height:1.4}
-  p{margin-top:16px;color:var(--redup);font-size:.95rem;line-height:1.8;max-width:29ch}
-  button{margin-top:44px;background:var(--aksen);color:var(--bg);border:0;border-radius:999px;
-    padding:14px 42px;font:600 .95rem system-ui,sans-serif}
-  button:active{transform:scale(.96)}
-  button:disabled{opacity:.5}
-  @media (prefers-reduced-motion:reduce){.eq i{animation:none;transform:scaleY(.5)}}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+.tombol-play{outline:none;user-select:none;-webkit-user-select:none}
+body{
+  background:#080b11;
+  color:white;
+  font-family:Arial,sans-serif;
+  padding:10px 0 20px;
+}
+
+  /* PERINGATAN AWAL: APLIKASI GRATIS */
+.peringatan{
+  position:fixed; inset:0; z-index:100000;
+  background:#080b11;
+  display:flex; align-items:center; justify-content:center;
+  padding:24px;
+  opacity:1; transition:opacity .35s ease;
+}
+.peringatan.tutup{ opacity:0; pointer-events:none; }
+.peringatan-kotak{
+  width:100%; max-width:420px;
+  background:#121826; border:1px solid #2a3350; border-radius:24px;
+  padding:28px 22px; text-align:center;
+}
+.peringatan-ikon{ font-size:44px; margin-bottom:10px; }
+.peringatan-judul{ font-size:22px; font-weight:700; margin-bottom:12px; color:#fff; }
+.peringatan-teks{ font-size:15px; line-height:1.55; color:#c9d1e6; margin-bottom:22px; }
+.peringatan-teks b{ color:#fff; }
+.peringatan-tombol{
+  width:100%; padding:14px; border:none; border-radius:14px;
+  background:#fff; color:#000; font-size:17px; font-weight:700; cursor:pointer;
+}
+  
+/* POP-UP LOADING EKSPORT FULL LAYAR & KUNCI TOTAL */
+.modal-ekspor{
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.92);
+  z-index: 99999;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+}
+.modal-ekspor.aktif{
+  opacity: 1;
+  pointer-events: auto;
+}
+.modal-judul {
+  font-size: 6vw;
+  font-weight: 600;
+  color: #fff;
+  margin-bottom: 20px;
+  text-align: center;
+}
+.modal-progress-track {
+  width: min(80%, 400px);
+  height: 8px;
+  background: #2a303c;
+  border-radius: 10px;
+  overflow: hidden;
+  margin-bottom: 12px;
+}
+.modal-progress-bar {
+  width: 0%;
+  height: 100%;
+  background: #ffffff;
+  transition: width 0.1s linear;
+}
+.modal-persen {
+  font-size: 4vw;
+  color: #94a3b8;
+  margin-bottom: 40px;
+}
+.modal-btn-batal {
+  background: transparent;
+  border: none;
+  color: #ef4444;
+  font-size: 5vw;
+  font-weight: 700;
+  cursor: pointer;
+  padding: 10px 30px;
+}
+.modal-info {
+  position: absolute;
+  bottom: 40px;
+  font-size: 3.2vw;
+  color: #94a3b8;
+  text-align: center;
+  padding: 0 25px;
+  line-height: 1.5;
+  max-width: 500px;
+}
+
+/* WADAH UTAMA / PREVIEW */
+.wadah{
+  position:relative;
+  width:100%;
+  margin:auto;
+  overflow:hidden;
+  background:#080b11;
+  transition: all 0.3s ease;
+}
+
+/* KELAS MODE 9:16 (VERTIKAL) */
+.wadah.mode-9-16{
+  aspect-ratio:9/16;
+  height:auto;
+}
+.wadah.mode-9-16 .kerangka, .wadah.mode-9-16 .mentahan{
+  position:absolute; width:100%; height:100%; object-fit:contain; inset:0;
+}
+.wadah.mode-9-16 .kerangka{z-index:1}
+.wadah.mode-9-16 .mentahan{z-index:2;pointer-events:none}
+.wadah.mode-9-16 .album{
+  position:absolute; width:67%; aspect-ratio:1/1; top:13%; left:50%;
+  transform:translateX(-50%); overflow:hidden; border-radius:12px; z-index:3; background:#080b11;
+}
+.wadah.mode-9-16 .info-lagu{
+  position:absolute; top:52.7%; left:17.2%; width:65.6%; z-index:4; display:flex; flex-direction:column;
+}
+.wadah.mode-9-16 .judul-lagu{ font-size:4vw; font-weight:700; color:#fff; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; margin-top: 5px; }
+.wadah.mode-9-16 .nama-artis{ 
+  font-size: 3.33vw; color: #a0a0a0; width: 150%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: 0.97vw;
+}
+.wadah.mode-9-16 .spectrum{
+  position:absolute; right:0; top:10%; width:9%; height:8vw; display:flex; align-items:center; justify-content:space-between; gap:1.5px; overflow:hidden;
+}
+.wadah.mode-9-16 .progress-lagu{
+  position:absolute; top:60.0%; left:17.2%; width:65.6%; height:1%; background:#70707089; overflow:hidden; z-index:5; border-radius:20px;
+}
+.wadah.mode-9-16 .waktu{ position:absolute; top:62.0%; color:#ffffff8c; font-size:2.7vw; font-weight:600; z-index:5; }
+.wadah.mode-9-16 .waktu-kiri{ left:17.2% }
+.wadah.mode-9-16 .waktu-kanan{ right:17.2%; text-align:right }
+.wadah.mode-9-16 .tombol-play{
+  position:absolute; left:50%; top:70%; transform:translate(-50%,-50%); width:15%; height:7%; z-index:10; background:transparent; border:0; cursor:pointer;
+}
+
+/* KELAS MODE 16:9 (LANDSCAPE) */
+.wadah.mode-16-9{
+  aspect-ratio: 16/9;
+  max-width: 960px;
+  height: auto;
+  border-radius: 12px;
+}
+.wadah.mode-16-9 .kerangka{
+  position:absolute; width:100%; height:100%; object-fit:cover; inset:0; z-index:1;
+}
+.wadah.mode-16-9 .mentahan{ display:none; }
+.wadah.mode-16-9 .album{
+  position:absolute; width:37%; aspect-ratio:1/1; top:17%; left:8.8%; overflow:hidden; border-radius:6px; z-index:3; background:#080b11;
+}
+.wadah.mode-16-9 .info-lagu{
+  position:absolute; top:15%; left:48.4%; width:40%; z-index:4; display:flex; flex-direction:column; transform: scale(0.8); transform-origin: left center;
+}
+.wadah.mode-16-9 .judul-lagu{ font-size: 3vw; font-weight: 700; color: #fff; width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.wadah.mode-16-9 .nama-artis{ 
+  font-size: 2.54vw; color: #a0a0a0; width: 150%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: 0.97vw;
+}
+.wadah.mode-16-9 .spectrum{
+  position:absolute; left: 120%; top:0%; width:15%; height:8vw; display:flex; align-items:center; justify-content:space-between; gap:1.5px; overflow:hidden;
+  transform: scale(0.9); transform-origin: left center;
+}
+.wadah.mode-16-9 .progress-lagu{
+  position:absolute; top:31%; left:48.5%; width:43%; height:1.6%; background:#ffffff33; overflow:hidden; z-index:5; border-radius:20px;
+}
+.wadah.mode-16-9 .waktu{ position:absolute; top:35%; color:#ffffff71; font-size: 1.94vw; font-weight: 800; z-index: 5; }
+.wadah.mode-16-9 .waktu-kiri{ left:48.6% }
+.wadah.mode-16-9 .waktu-kanan{ right:8.6%; text-align:right }
+.wadah.mode-16-9 .tombol-play{
+  position:absolute; left:72%; top:52.5%; transform:translate(-50%,-50%); width:8%; height:14%; z-index:10; background:transparent; border:0; cursor:pointer;
+}
+
+/* BAR VOLUME (hanya tampil di mode 9:16, menimpa bar volume di gambar) */
+.volume-area{ display:none; }
+.wadah.mode-9-16 .volume-area{
+  display:block; position:absolute; left:23%; width:51.9%; top:75.13%; height:3.6%;
+  z-index:6; touch-action:none; cursor:pointer; -webkit-tap-highlight-color:transparent;
+}
+.volume-track{
+  position:absolute; left:0; top:35%; width:100%; height:30%;
+  background:#505050cd; border-radius:20px; overflow:hidden;
+}
+.volume-isi{ width:100%; height:100%; background:#b8b8b8; }
+
+/* BAR VOLUME MODE 16:9 */
+.wadah.mode-16-9 .volume-area{
+  display:block; position:absolute; left:52%; width:35.2%; top:64.2%; height:10%;
+  z-index:6; touch-action:none; cursor:pointer;
+}
+.wadah.mode-16-9 .volume-track{ top:42%; height:16%; }
+
+/* IKON VOLUME 9:16 (hanya 1 yang tampil) */
+.vol-ikon{ display:none; }
+.wadah.mode-9-16 .vol-ikon.aktif{
+  display:block; position:absolute; inset:0; width:100%; height:100%;
+  object-fit:contain; z-index:2; pointer-events:none;
+}
+  /* IKON VOLUME 16:9 (hanya 1 yang tampil) */
+.vol-ikon-h{ display:none; }
+.wadah.mode-16-9 .vol-ikon-h.aktif{
+  display:block; position:absolute; inset:0; width:100%; height:100%;
+  object-fit:contain; z-index:4; pointer-events:none;
+}
+
+  /* AREA GESER DURASI LAGU (transparan, lebih tebal supaya gampang disentuh) */
+.progress-area{ position:absolute; z-index:6; touch-action:none; cursor:pointer; -webkit-tap-highlight-color:transparent; }
+.wadah.mode-9-16 .progress-area{ left:17.2%; width:65.6%; top:58.5%; height:4%; }
+.wadah.mode-16-9 .progress-area{ left:48.5%; width:43%; top:28.5%; height:6%; }
+  
+/* GLOW WARNA DARI FOTO ALBUM */
+.glow{ position:absolute; pointer-events:none; mix-blend-mode:screen; z-index:2; opacity:.85; }
+.wadah.mode-9-16 .glow{ left:0; top:0; width:100%; height:100%; }
+.wadah.mode-16-9 .glow{ left:0; top:0; width:100%; height:100%; }
+
+.album img{ display:block; width:100%; height:100%; object-fit:cover; object-position:center; }
+.spectrum span{ display:block; flex:1; min-width:2px; height:10%; background:#ffffff42; border-radius:90px; }
+.wadah .judul-lagu.jalan{
+text-overflow:clip;
+-webkit-mask-image:linear-gradient(to right,rgba(0,0,0,calc(1 - var(--k,0))) 0%,#000 calc(var(--k,0) * 3%),#000 94%,transparent 100%);
+mask-image:linear-gradient(to right,rgba(0,0,0,calc(1 - var(--k,0))) 0%,#000 calc(var(--k,0) * 3%),#000 94%,transparent 100%);
+}
+
+.wadah .judul-lagu.jalan::after{ content:attr(data-t); padding-left:2.5em; }
+.wadah.mode-9-16 .judul-lagu{ width:86%; }
+.progress-terisi{ width:0; height:100%; background:#ffffffa1; }
+#audioLagu{display:none}
+
+/* PANEL PENGATURAN */
+.panel{
+  width:min(94%,600px);
+  margin:14px auto;
+  padding:16px;
+  background:#171a21;
+  border:1px solid #454953;
+  border-radius:18px;
+  color:white;
+}
+.panel h2{ font-size:18px; margin-bottom:12px; }
+.panel label{ display:block; color:#cfd3dc; font-size:13px; margin:10px 0 6px; }
+.info-potong{ font-size:12px; color:#94a3b8; margin-top:8px; line-height:1.5; }
+.panel input[type=text], .panel input[type=file]{
+  width:100%; min-height:42px; border:1px solid #4b505c; border-radius:10px; padding:9px; background:#242832; color:white; font-size:14px;
+}
+.row{ display:flex; gap:8px; margin-top:12px; }
+.panel button,.unduh{
+  flex:1; display:inline-flex; align-items:center; justify-content:center; min-height:44px; padding:10px; border:0; border-radius:11px; background:#ffffff; color:#161616; font-weight:700; font-size:14px; cursor:pointer; text-decoration:none;
+}
+.panel button.secondary{ background:#363b46; color:white; }
+.btn-opsi, .btn-fps, .btn-aspect { background: #242832 !important; color: #cfd3dc !important; border: 1px solid #4b505c !important; font-size: 13px; }
+.btn-opsi.aktif, .btn-fps.aktif, .btn-aspect.aktif { background: #ffffff !important; color: #161616 !important; border-color: #ffffff !important; }
+.panel button:disabled{opacity:.45}
+#status{ font-size:13px; color:#ffffff; margin-top:12px; line-height:1.5; }
+#download{ display:none; margin-top:12px; }
+.btn-saluran{ display:flex; align-items:center; justify-content:center; gap:8px; width:100%; min-height:46px; margin-top:14px; padding:10px; border-radius:11px; background:#ffffff; color:#06240f; font-weight:700; font-size:14px; text-decoration:none; }
+.btn-saluran:active{ opacity:.8; }
+.info-saluran{ font-size:12px; color:#94a3b8; text-align:center; margin-top:6px; }
+
+/* ===== MODE AIR GLASS ===== */
+#airCanvas{ display:none; }
+.air-skip{ display:block; position:absolute; z-index:10; background:transparent; border:0; padding:0; cursor:pointer; outline:none; -webkit-tap-highlight-color:transparent; transform:translate(-50%,-50%); }
+.wadah.mode-9-16 .air-skip{ top:70%; width:14%; height:7%; }
+.wadah.mode-9-16 #airMundur{ left:30.8%; }
+.wadah.mode-9-16 #airMaju{ left:69.4%; }
+.wadah.mode-16-9 .air-skip{ top:52.5%; width:8%; height:14%; }
+.wadah.mode-16-9 #airMundur{ left:63%; }
+.wadah.mode-16-9 #airMaju{ left:81%; }
+.wadah.air #airCanvas{ display:block; position:absolute; inset:0; width:100%; height:100%; object-fit:contain; z-index:5; }
+.wadah.air > img, .wadah.air .glow, .wadah.air .album, .wadah.air .info-lagu,
+.wadah.air .progress-lagu, .wadah.air .waktu, .wadah.air .volume-track{ visibility:hidden; }
+.wadah.air .air-skip{ display:block; position:absolute; z-index:10; background:transparent; border:0; cursor:pointer; }
+.wadah.air .progress-area, .wadah.air .volume-area{ z-index:10; }
 </style>
 </head>
 <body>
-  <div class="eq" id="eq" aria-hidden="true"></div>
-  <h1>Lagi di-remix ulang</h1>
-  <p>Aplikasi sedang dalam perbaikan supaya makin enak dipakai. Coba lagi sebentar lagi, ya.</p>
-  <button id="tombol">Coba lagi</button>
+  <div class="peringatan" id="peringatan">
+  <div class="peringatan-kotak">
+    <div class="peringatan-ikon">⚠️</div>
+    <div class="peringatan-judul">Aplikasi Ini GRATIS</div>
+    <div class="peringatan-teks">
+    <b>100% gratis</b> dan <b>tidak untuk diperjualbelikan</b>.<br>
+    Kalau lu membeli aplikasi ini dari seseorang, berarti lu ditipu (emote batu).
+    </div>
+<button class="peringatan-tombol" onclick="var p=document.getElementById('peringatan'); p.classList.add('tutup'); setTimeout(function(){ p.remove(); }, 400);">Lanjut</button>
+  </div>
+  </div>
+
+<!-- POP-UP EKSPOR VIDEO FULL LAYAR & KUNCI TOTAL -->
+<div class="modal-ekspor" id="modalEkspor">
+  <div class="modal-judul">Mengekspor Video</div>
+  <div class="modal-progress-track">
+    <div class="modal-progress-bar" id="modalBar"></div>
+  </div>
+  <div class="modal-persen" id="modalPersen">0%</div>
+  <button class="modal-btn-batal" id="btnBatalEkspor">Batal</button>
+  <div class="modal-info">⚠️ Mohon untuk tidak keluar dari halaman atau mengunci layar Anda saat ekspor sedang berlangsung.</div>
+</div>
+
+<!-- TAMPILAN PEMUTAR MUSIK -->
+<div id="panggung">
+<div class="wadah mode-9-16" id="wadah">
+  <img class="kerangka" id="imgKerangka" src="KERANGKA.jpg" alt="Kerangka Musik">
+  <img class="mentahan" id="imgMentahan" src="PAUSE.jpg" alt="Mentahan">
+  <img class="vol-ikon" id="volIkon1" src="1_VOLUME_9_16.jpg" alt="">
+<img class="vol-ikon" id="volIkon2" src="2_VOLUME_9_16.jpg" alt="">
+<img class="vol-ikon" id="volIkon3" src="3_VOLUME_9_16.jpg" alt="">
+<img class="vol-ikon" id="volIkon4" src="4_VOLUME_9_16.jpg" alt="">
+  <img class="vol-ikon-h" id="volIkonH1" src="1_16_9.jpg" alt="">
+<img class="vol-ikon-h" id="volIkonH2" src="2_16_9.jpg" alt="">
+<img class="vol-ikon-h" id="volIkonH3" src="3_16_9.jpg" alt="">
+<img class="vol-ikon-h" id="volIkonH4" src="4_16_9.jpg" alt="">
+
+  
+  <canvas class="glow" id="glow"></canvas>
+  <canvas id="airCanvas"></canvas>
+  <button type="button" class="air-skip" id="airMundur" aria-label="Mundur 10 detik"></button>
+  <button type="button" class="air-skip" id="airMaju" aria-label="Maju 10 detik"></button>
+
+  <div class="album">
+    <img id="albumImg" src="album.jpg" alt="Album">
+  </div>
+
+  <div class="info-lagu">
+    <div class="judul-lagu" id="judul">Still With You (Enapp Banget) - Fharid Rmx</div>
+    <div class="nama-artis" id="artis">Fharid Rmx</div>
+    <div class="spectrum" id="spectrum">
+      <span></span><span></span><span></span><span></span><span></span><span></span>
+    </div>
+  </div>
+
+  <div class="progress-lagu">
+    <div class="progress-terisi" id="isi"></div>
+  </div>
+  <div class="progress-area" id="progArea"></div>
+  <div class="waktu waktu-kiri" id="kiri">0.00</div>
+  <div class="waktu waktu-kanan" id="kanan">– 0.00</div>
+
+  <!-- BAR VOLUME -->
+  <div class="volume-area" id="volArea">
+    <div class="volume-track"><div class="volume-isi" id="volIsi"></div></div>
+  </div>
+
+  <button class="tombol-play" id="play" aria-label="Putar atau jeda"></button>
+  <audio id="audioLagu" src="DJ.mp3" preload="auto" playsinline></audio>
+</div>
+
+</div>
+
+<!-- PANEL PENGATURAN -->
+<section class="panel">
+<h2>Fharid Rmx - 4 Version</h2>
+
+<div class="tab" data-tab="tampilan">
+<label>Pilih Mode Tampilan (Preview)</label>
+<div class="row">
+  <button type="button" class="btn-aspect aktif" data-ratio="9:16">Dark Glass 9:16</button>
+  <button type="button" class="btn-aspect" data-ratio="16:9">Dark Glass 16:9</button>
+</div>
+<div class="row">
+  <button type="button" class="btn-aspect" data-ratio="9:16" data-air="1">Air Glass 9:16</button>
+  <button type="button" class="btn-aspect" data-ratio="16:9" data-air="1">Air Glass 16:9</button>
+</div>
+
+</div>
+<div class="tab" data-tab="media">
+<label for="fileAudio">Pilih lagu</label>
+<input id="fileAudio" type="file" accept="audio/*">
+<label for="fileAlbum">Pilih foto album</label>
+<input id="fileAlbum" type="file" accept="image/*">
+</div>
+<div class="tab" data-tab="teks">
+<label for="inputJudul">Judul lagu</label>
+<input id="inputJudul" type="text" value="Still With You (Enapp Banget) - Fharid Rmx">
+<label for="inputArtis">Nama artis</label>
+<input id="inputArtis" type="text" value="Fharid Rmx">
+
+</div>
+<div class="tab aktif" data-tab="potong">
+<div class="row" style="margin:0 0 8px">
+  <button type="button" class="secondary" id="edKecil">Zoom −</button>
+  <button type="button" class="secondary" id="edBesar">Zoom +</button>
+  <button type="button" class="secondary" id="edSemua">Semua</button>
+</div>
+<canvas id="edKanvas" style="display:block;width:100%;height:130px;background:#242832;border:1px solid #4b505c;border-radius:10px;touch-action:none"></canvas>
+<input id="potongMulai" type="text" hidden><input id="potongAkhir" type="text" hidden>
+<div class="row">
+  <button type="button" class="secondary" id="edFade">Pelan – kencang – pelan</button>
+  <button type="button" class="secondary" id="potongReset">Reset</button>
+</div>
+<div id="potongInfo" class="info-potong"></div>
+
+</div>
+<div class="tab" data-tab="ekspor">
+<label>Pilih Resolusi Video</label>
+<div class="row">
+  <button type="button" class="btn-opsi" data-res="sd">SD</button>
+  <button type="button" class="btn-opsi" data-res="hd">HD</button>
+  <button type="button" class="btn-opsi aktif" data-res="fhd">Full HD</button>
+</div>
+
+<label>Pilih Kecepatan FPS</label>
+<div class="row">
+  <button type="button" class="btn-fps" data-fps="25">25 FPS</button>
+  <button type="button" class="btn-fps aktif" data-fps="30">30 FPS</button>
+  <button type="button" class="btn-fps" data-fps="60">60 FPS</button>
+</div>
+
+<div class="row" style="margin-top:16px;">
+<button id="rekam">● Rekam video</button>
+<button id="stop" class="secondary" disabled>■ Berhenti</button>
+</div>
+<div id="status"></div>
+<a id="download" class="unduh">Simpan hasil video MP4</a>
+<a class="btn-saluran" href="https://whatsapp.com/channel/0029Vb8aeQk72WTy3X8OQZ1R" target="_blank" rel="noopener noreferrer">📢 Info Update</a> 
+<div class="info-saluran">©Fharid Rmx</div>
+</div>
+</section>
+<style>
+/* ===== TATA LETAK APLIKASI EDITOR ===== */
+html,body{height:100%;overflow:hidden}
+body{padding:0;display:flex;flex-direction:column;height:100vh;height:100dvh}
+#panggung{position:relative;flex:1;min-height:0;overflow:hidden;margin:8px 0}
+#panggung .wadah{position:absolute;left:50%;top:50%;margin:0;transition:none;transform:translate(-50%,-50%) scale(var(--skala,1))}
+.panel{width:100%;max-width:600px;margin:0 auto;padding:4px 12px;height:min(330px,46vh);overflow-y:auto;border-width:1px 0 0;border-radius:18px 18px 0 0;flex:none}
+.panel h2{display:none}
+.tab{display:none}.tab.aktif{display:block}
+.panel label{margin:8px 0 4px}
+.panel .row{margin-top:8px}
+#navBawah{display:flex;flex:none;background:#171a21;border-top:1px solid #454953;padding-bottom:env(safe-area-inset-bottom,0px)}
+#navBawah button{flex:1;background:none;border:0;color:#94a3b8;font-size:11px;font-weight:700;padding:8px 0;min-height:56px}
+#navBawah button span{display:block;font-size:19px;margin-bottom:2px}
+#navBawah button.aktif{color:#fff;box-shadow:inset 0 2px 0 #d4f542}
+</style>
+<nav id="navBawah">
+  <button type="button" data-tab="media"><span>🎵</span>Media</button>
+  <button type="button" data-tab="potong" class="aktif"><span>✂️</span>Potong</button>
+  <button type="button" data-tab="teks"><span>🔤</span>Teks</button>
+  <button type="button" data-tab="tampilan"><span>🎨</span>Tampilan</button>
+  <button type="button" data-tab="ekspor"><span>📤</span>Ekspor</button>
+</nav>
 <script>
-  const eq = document.getElementById('eq');
-  [.3,.5,.4,.7,.55,.9,.7,1,.7,.9,.55,.7,.4,.5,.3].forEach((tinggi, n) => {
-    const batang = document.createElement('i');
-    batang.style.height = tinggi * 100 + '%';
-    batang.style.animationDelay = -(n * 0.37) + 's';
-    eq.appendChild(batang);
-  });
-  const tombol = document.getElementById('tombol');
-  tombol.onclick = () => {
-    tombol.disabled = true;
-    tombol.textContent = 'Memeriksa…';
-    setTimeout(() => location.reload(), 1500);
+(function(){
+  const panggung = document.getElementById('panggung'), w = document.getElementById('wadah');
+  const modal = document.getElementById('modalEkspor');
+  function pas(){
+    // saat ekspor, preview harus ukuran asli supaya posisi teks di video tetap tepat
+    const k = modal.classList.contains('aktif') ? 1 :
+      Math.min(panggung.clientWidth / w.offsetWidth, panggung.clientHeight / w.offsetHeight, 1);
+    w.style.setProperty('--skala', k || 1);
+  }
+  if(window.ResizeObserver){ const o = new ResizeObserver(pas); o.observe(panggung); o.observe(w); }
+  window.addEventListener('resize', pas);
+  new MutationObserver(pas).observe(modal, { attributes:true, attributeFilter:['class'] });
+  pas();
+  const nav = document.querySelectorAll('#navBawah button');
+  nav.forEach(b => b.addEventListener('click', () => {
+    nav.forEach(x => x.classList.toggle('aktif', x === b));
+    document.querySelectorAll('.tab').forEach(t => t.classList.toggle('aktif', t.dataset.tab === b.dataset.tab));
+    document.querySelector('.panel').scrollTop = 0;
+  }));
+})();
+</script>
+<script>
+const audio = document.getElementById('audioLagu');
+const play = document.getElementById('play');
+const kiri = document.getElementById('kiri');
+const kanan = document.getElementById('kanan');
+const isi = document.getElementById('isi');
+const bars = [...document.querySelectorAll('#spectrum span')];
+const judul = document.getElementById('judul');
+const artis = document.getElementById('artis');
+const inputJudul = document.getElementById('inputJudul');
+const inputArtis = document.getElementById('inputArtis');
+const albumImg = document.getElementById('albumImg');
+const wadah = document.getElementById('wadah');
+const imgKerangka = document.getElementById('imgKerangka');
+const imgMentahan = document.getElementById('imgMentahan');
+
+const modalEkspor = document.getElementById('modalEkspor');
+const modalBar = document.getElementById('modalBar');
+const modalPersen = document.getElementById('modalPersen');
+const btnBatalEkspor = document.getElementById('btnBatalEkspor');
+
+let currentAspect = '9:16';
+let isAir = false;
+let pilihanRes = 'fhd';
+let pilihanFps = 30;
+
+/* ===== GLOW WARNA DARI FOTO ALBUM ===== */
+const glowEl = document.getElementById('glow');
+
+function rgbKeHsl(r,g,b){
+  r/=255; g/=255; b/=255;
+  const mx=Math.max(r,g,b), mn=Math.min(r,g,b);
+  let h=0, s=0, l=(mx+mn)/2;
+  if(mx!==mn){
+    const d=mx-mn;
+    s = l>0.5 ? d/(2-mx-mn) : d/(mx+mn);
+    if(mx===r) h=(g-b)/d+(g<b?6:0);
+    else if(mx===g) h=(b-r)/d+2;
+    else h=(r-g)/d+4;
+    h/=6;
+  }
+  return [h,s,l];
+}
+function hslKeRgb(h,s,l){
+  if(s===0){ const v=l*255; return [v,v,v]; }
+  const q = l<0.5 ? l*(1+s) : l+s-l*s, p = 2*l-q;
+  const f = t => {
+    if(t<0) t+=1; if(t>1) t-=1;
+    if(t<1/6) return p+(q-p)*6*t;
+    if(t<1/2) return q;
+    if(t<2/3) return p+(q-p)*(2/3-t)*6;
+    return p;
   };
+  return [f(h+1/3)*255, f(h)*255, f(h-1/3)*255];
+}
+
+function ambilWarnaAlbum(){
+  const k = document.createElement('canvas');
+  k.width = k.height = 16;
+  const c = k.getContext('2d');
+  const nw = albumImg.naturalWidth, nh = albumImg.naturalHeight;
+  const sisi = Math.min(nw, nh);
+  c.drawImage(albumImg, (nw-sisi)/2, (nh-sisi)/2, sisi, sisi, 0, 0, 16, 16);
+  const d = c.getImageData(0,0,16,16).data;
+  const rata = (x0,y0,x1,y1) => {
+    let r=0,g=0,b=0,n=0;
+    for(let y=y0;y<y1;y++) for(let x=x0;x<x1;x++){
+      const i=(y*16+x)*4; r+=d[i]; g+=d[i+1]; b+=d[i+2]; n++;
+    }
+    return [r/n,g/n,b/n];
+  };
+  return {
+    atas:  rata(0,0,16,4),
+    bawah: rata(0,12,16,16),
+    kiri:  rata(0,0,4,16),
+    kanan: rata(12,0,16,16),
+    tengah:rata(4,4,12,12)
+  };
+}
+
+// Percantik warna: lebih hidup tapi tidak terlalu terang
+function warnaGlow(rgb){
+  let [h,s,l] = rgbKeHsl(rgb[0],rgb[1],rgb[2]);
+  s = Math.min(1, s*0.85);
+  l = Math.min(0.20, Math.max(0.35, l));
+  return hslKeRgb(h,s,l).map(v => Math.round(v));
+}
+
+// Warna lembut untuk mode 9:16: saturasi dikurangi, terang dibatasi
+function warnaLembut(rgb, sMul, lMin, lMax){
+  let [h,s,l] = rgbKeHsl(rgb[0],rgb[1],rgb[2]);
+  s = Math.min(1, s*sMul);
+  l = Math.min(lMax, Math.max(lMin, l));
+  return hslKeRgb(h,s,l).map(v => Math.round(v));
+}
+
+// Atur kekuatan glow mode 9:16 (1 = normal, 0.7 = lebih redup, 1.3 = lebih terang)
+const KEKUATAN_GLOW = 1.5;
+
+function buatGlow(){
+  const portrait = currentAspect === '9:16';
+  const W = portrait ? 360 : 640;
+  const H = portrait ? 640 : 360;
+  glowEl.width = W; glowEl.height = H;
+  const c = glowEl.getContext('2d');
+  c.clearRect(0,0,W,H);
+  if(!albumImg.naturalWidth) return;
+
+  let w;
+  try { w = ambilWarnaAlbum(); } catch(err){ return; }
+
+  const blob = (cx, cy, rad, warna, a) => {
+    const [r,g,b] = warnaGlow(warna);
+    const gr = c.createRadialGradient(cx*W, cy*H, 0, cx*W, cy*H, rad);
+    gr.addColorStop(0,   `rgba(${r},${g},${b},${a})`);
+    gr.addColorStop(0.15, `rgba(${r},${g},${b},${a*0.45})`);
+    gr.addColorStop(1,   `rgba(${r},${g},${b},0)`);
+    c.fillStyle = gr;
+    c.fillRect(0,0,W,H);
+  };
+
+  if(portrait){
+    // Glow lembut: warna "merembes" dari tepi foto album, lalu memudar ke gelap
+    const halus = (cx, cy, rad, rgb, a) => {
+      const [r,g,b] = rgb;
+      const aa = Math.min(1, a * KEKUATAN_GLOW);
+      const gr = c.createRadialGradient(cx*W, cy*H, 0, cx*W, cy*H, rad);
+      gr.addColorStop(0,    `rgba(${r},${g},${b},${aa})`);
+      gr.addColorStop(0.35, `rgba(${r},${g},${b},${aa*0.60})`);
+      gr.addColorStop(0.70, `rgba(${r},${g},${b},${aa*0.18})`);
+      gr.addColorStop(1,    `rgba(${r},${g},${b},0)`);
+      c.fillStyle = gr;
+      c.fillRect(0,0,W,H);
+    };
+
+    const cAtas   = warnaLembut(w.atas,   0.60, 0.14, 0.24);
+    const cKiri   = warnaLembut(w.kiri,   0.30, 0.50, 0.50);
+    const cKanan  = warnaLembut(w.kanan,  0.90, 0.16, 0.26);
+    const cTengah = warnaLembut(w.tengah, 0.0, 0.50, 0.80);
+
+    halus(0.50, 0.20, W*0.95, cAtas,   0.45);
+    halus(0.14, 0.30, W*0.55, cKiri,   0.50);
+    halus(0.86, 0.30, W*0.55, cKanan,  0.75);
+    halus(0.50, 0.50, W*0.35, cTengah, 0.50);
+  } else {
+    blob(0.27, 0.10, H*0.80, w.atas,   0.70);
+    blob(0.05, 0.50, H*0.75, w.kiri,   0.80);
+    blob(0.48, 0.50, H*0.75, w.kanan,  0.80);
+    blob(0.27, 0.92, H*0.70, w.bawah,  0.55);
+    blob(0.27, 0.50, H*0.90, w.tengah, 0.30);
+  }
+
+    if(portrait){
+    c.save();
+    c.globalCompositeOperation = 'destination-in';
+    const fb = c.createLinearGradient(0,0,0,H);
+    fb.addColorStop(0,    'rgba(0,0,0,1)');
+    fb.addColorStop(0.62, 'rgba(0,0,0,1)');
+    fb.addColorStop(0.88, 'rgba(0,0,0,0)');
+    fb.addColorStop(1,    'rgba(0,0,0,0)');
+    c.fillStyle = fb;
+    c.fillRect(0,5,W,H);
+    c.restore();
+
+    // Potong glow mengikuti bentuk kartu (tidak keluar garis kartu)
+    const m   = W*0.0015;                  // dilebihkan sedikit supaya menutup tepi kartu
+    const kx0 = W*0.113 - m, kx1 = W*0.887 + m;
+    const ky0 = H*0.098 - m, ky1 = H*0.879 + m;
+    const kr  = W*0.10 + m;
+    c.save();
+    c.globalCompositeOperation = 'destination-in';
+    c.filter = 'blur(0.0px)';               // tepi potongan dibuat halus
+    c.beginPath();
+    c.moveTo(kx0+kr, ky0);
+    c.lineTo(kx1-kr, ky0);
+    c.arcTo(kx1, ky0, kx1, ky0+kr, kr);
+    c.lineTo(kx1, ky1-kr);
+    c.arcTo(kx1, ky1, kx1-kr, ky1, kr);
+    c.lineTo(kx0+kr, ky1);
+    c.arcTo(kx0, ky1, kx0, ky1-kr, kr);
+    c.lineTo(kx0, ky0+kr);
+    c.arcTo(kx0, ky0, kx0+kr, ky0, kr);
+    c.closePath();
+    c.fillStyle = '#000';
+    c.fill();
+    c.restore();
+  }
+}
+albumImg.addEventListener('load', buatGlow);
+if(albumImg.complete) buatGlow();
+
+let audioDefaultDipakai = true;   // false kalau pengguna memilih lagu sendiri
+window.addEventListener('DOMContentLoaded', async () => {
+  if (audio) {
+    audio.src = 'DJ.mp3';
+    audio.load();
+    update();
+    // Muat penuh ke memori (blob) supaya audio bisa di-seek ke titik potong dengan akurat
+    try {
+      const res = await fetch('DJ.mp3');
+      if(!res.ok) throw Error('gagal muat');
+      const blob = await res.blob();
+      if(audioDefaultDipakai && audio.paused){
+        audio.src = URL.createObjectURL(blob);
+        audio.load();
+      }
+    } catch(err){ /* tetap pakai DJ.mp3 langsung */ }
+  }
+});
+
+// Geser audio ke detik tertentu dan tunggu sampai benar-benar sampai
+async function geserKe(t){
+  if(Math.abs(audio.currentTime - t) < 0.05) return;
+  audio.currentTime = t;
+  await new Promise(r => {
+    if(!audio.seeking) return r();
+    audio.addEventListener('seeked', r, { once:true });
+    setTimeout(r, 2000);
+  });
+}
+  document.querySelectorAll('.btn-aspect').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.btn-aspect').forEach(b => b.classList.remove('aktif'));
+    btn.classList.add('aktif');
+    currentAspect = btn.getAttribute('data-ratio');
+    
+    if(currentAspect === '9:16'){
+      wadah.className = 'wadah mode-9-16';
+      imgKerangka.src = 'KERANGKA.jpg';
+      imgMentahan.style.display = 'block';
+      imgMentahan.src = 'PAUSE.jpg';
+    } else {
+      wadah.className = 'wadah mode-16-9';
+      imgKerangka.src = 'KERANGKA19.6.jpg';
+      imgMentahan.style.display = 'none';
+    }
+    isAir = btn.hasAttribute('data-air');
+    aturAir();
+    buatGlow();
+    aturJudul();
+  });
+});
+
+document.querySelectorAll('.btn-opsi').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.btn-opsi').forEach(b => b.classList.remove('aktif'));
+    btn.classList.add('aktif');
+    pilihanRes = btn.getAttribute('data-res');
+  });
+});
+
+document.querySelectorAll('.btn-fps').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.btn-fps').forEach(b => b.classList.remove('aktif'));
+    btn.classList.add('aktif');
+    pilihanFps = parseInt(btn.getAttribute('data-fps'));
+  });
+});
+    let ac = null, analyser = null, gainNode = null, source = null, freq = null, raf = null;
+let recorder = null, chunks = [], frameRaf = null, sedangMerekam = false, dibatalkan = false;
+
+/* ===== VOLUME ===== */
+// Volume awal (0 = hening, 1 = penuh). Ganti kalau mau awalnya lebih kecil, misal 0.75
+let volume = 1;
+const volArea = document.getElementById('volArea');
+const volIsi = document.getElementById('volIsi');
+
+const ikonVol = [1,2,3,4].map(n => document.getElementById('volIkon'+n));
+const ikonVolH = [1,2,3,4].map(n => document.getElementById('volIkonH'+n));
+let ikonAktif = 0;
+function pilihIkon(v){
+  // bagi rata per 25%: 0-25% -> gambar 1, 25-50% -> 2, 50-75% -> 3, 75-100% -> 4
+  return Math.min(3, Math.floor(v * 4));
+}
+function setVolume(v){
+  volume = Math.min(1, Math.max(0, v));
+  volIsi.style.width = (volume * 100) + '%';
+  if(gainNode) gainNode.gain.value = volume;
+  ikonAktif = pilihIkon(volume);
+  ikonVol.forEach((im, i) => im.classList.toggle('aktif', i === ikonAktif));
+  ikonVolH.forEach((im, i) => im.classList.toggle('aktif', i === ikonAktif));
+}
+  
+function volDariPosisi(e){
+  const r = volArea.getBoundingClientRect();
+  setVolume((e.clientX - r.left) / r.width);
+}
+let volSeret = false;
+volArea.addEventListener('pointerdown', e => {
+  volSeret = true;
+  try { volArea.setPointerCapture(e.pointerId); } catch(err){}
+  volDariPosisi(e);
+});
+volArea.addEventListener('pointermove', e => { if(volSeret) volDariPosisi(e); });
+volArea.addEventListener('pointerup', () => { volSeret = false; });
+volArea.addEventListener('pointercancel', () => { volSeret = false; });
+setVolume(volume);
+
+function setupAudio(){
+  if(ac) {
+    if(ac.state === 'suspended') ac.resume();
+    return;
+  }
+  const AC = window.AudioContext || window.webkitAudioContext;
+  if(!AC) throw Error('Browser tidak mendukung AudioContext');
+  ac = new AC();
+  if(ac.state === 'suspended') ac.resume();
+
+  audio.crossOrigin = "anonymous";
+  analyser = ac.createAnalyser();
+  analyser.fftSize = 2048;
+  analyser.minDecibels = -90;
+  analyser.maxDecibels = -10;
+  analyser.smoothingTimeConstant = 0.5;
+  gainNode = ac.createGain();
+  gainNode.gain.value = volume;
+  source = ac.createMediaElementSource(audio);
+  // spectrum membaca sebelum volume, speaker & rekaman membaca sesudah volume
+  source.connect(analyser);
+  envNode = ac.createGain();
+  envNode.gain.value = volumeDi(audio.currentTime);
+  analyser.connect(envNode);
+  envNode.connect(gainNode);
+  gainNode.connect(ac.destination);
+  freq = new Uint8Array(analyser.frequencyBinCount);
+}
+
+function sambungSpeaker(){
+  try { gainNode.connect(ac.destination); } catch(err){}
+}
+
+function energy(lo,hi){
+  const bin = ac.sampleRate / analyser.fftSize;
+  const a = Math.max(1,Math.floor(lo/bin));
+  const b = Math.min(freq.length-1,Math.ceil(hi/bin));
+  let sum = 0, n = 0;
+  for(let i=a;i<=b;i++){ sum += freq[i]; n++; }
+  return n ? sum/n : 0;
+}
+
+
+// ===== SPECTRUM (6 garis) - GERAKAN MENIRU VIDEO CONTOH =====
+const SPEC = [
+  { f0:  60, f1:  200, lo:2.7, hi:24, rnd:0.15, ta:0.040, tr:0.085 },
+  { f0: 200, f1:  500, lo:3.5, hi:12.5, rnd:0.55, ta:0.040, tr:0.080 },
+  { f0: 500, f1: 1000, lo:8.0, hi:20, rnd:0.80, ta:0.040, tr:0.080 },
+  { f0:1000, f1: 2000, lo:7.0, hi:27, rnd:0.70, ta:0.050, tr:0.095 },
+  { f0:2500, f1: 4500, lo:6.0, hi:23, rnd:0.70, ta:0.050, tr:0.095 },
+  { f0:6000, f1:10000, lo:5.5, hi:17, rnd:0.35, ta:0.035, tr:0.070 }
+];
+const SPEC_MIN_PX = 2.7;
+const SPEC_MAX_PX = 24;
+const SPEC_TINGGI_BOX = 46.08;
+const SPEC_IDLE = (SPEC_MIN_PX / SPEC_TINGGI_BOX * 100);
+
+const specNilai = SPEC.map(() => SPEC_MIN_PX);
+const specSt = SPEC.map(() => ({ lo:0, hi:0, init:false, r:0, atas:0, dip:0, dipT:0, cool:0, diam:0, prev:SPEC_MIN_PX }));
+let waktuLalu = 0, sunyiAnalyser = 0;
+
+function energyBand(lo,hi){
+  const bin = ac.sampleRate / analyser.fftSize;
+  const a = Math.max(1, Math.floor(lo/bin));
+  const b = Math.min(freq.length-1, Math.floor(hi/bin));
+  let sum = 0, n = 0;
+  for(let i=a;i<=b;i++){ sum += freq[i]; n++; }
+  return n ? sum/n/255 : 0;
+}
+function gauss(){ return (Math.random()+Math.random()+Math.random()+Math.random()-2) * 1.7; }
+
+let spekIdle = false;
+function loopSpektrum(now){
+  requestAnimationFrame(loopSpektrum);   // loop permanen, tidak pernah berhenti
+  try {
+    if(!analyser || audio.paused || audio.ended){
+      if(!spekIdle){ spekIdle = true; stopBars(); }
+      return;
+    }
+    if(spekIdle){ spekIdle = false; waktuLalu = 0; sunyiAnalyser = 0; }
+    if(ac && ac.state !== 'running'){ try { ac.resume(); } catch(err){} }
+    animate(now);
+  } catch(err){
+    // kalau ada error / nilai rusak, reset supaya frame berikutnya normal lagi
+    specNilai.forEach((v,i) => { specNilai[i] = SPEC_MIN_PX; });
+    specSt.forEach(st => { st.init = false; st.atas = 0; st.dip = 0; st.cool = 0; st.diam = 0; st.r = 0; st.prev = SPEC_MIN_PX; });
+    waktuLalu = 0;
+  }
+}
+requestAnimationFrame(loopSpektrum);
+document.addEventListener('visibilitychange', () => { if(!document.hidden && ac && ac.state !== 'running'){ try { ac.resume(); } catch(err){} } });
+
+function animate(now){
+  now = (typeof now === 'number') ? now : performance.now();
+  const dt = waktuLalu ? Math.min(0.1, Math.max(0.001, (now - waktuLalu) / 1000)) : 1/60;
+  waktuLalu = now;
+  analyser.getByteFrequencyData(freq);
+
+  // Kalau WebView APK mengirim data kosong (semua 0) padahal lagu jalan -> pakai gerakan simulasi
+  let total = 0;
+  for(let k = 0; k < freq.length; k++) total += freq[k];
+  if(total === 0 && !audio.paused) sunyiAnalyser += dt; else sunyiAnalyser = 0;
+  const simulasi = sunyiAnalyser > 0.6;
+
+  bars.forEach((bar, i) => {
+    const p = SPEC[i], s = specSt[i];
+    const e = simulasi
+      ? 0.5 + 0.3 * Math.sin(now / 1000 * (3 + i * 1.3) + i * 1.9) + 0.15 * Math.sin(now / 1000 * (7 + i * 2.1))
+      : energyBand(p.f0, p.f1);
+
+    // 1) normalisasi adaptif (tidak pernah nempel di atas)
+    if(!s.init){ s.lo = e; s.hi = e + 0.08; s.init = true; }
+    if(e > s.hi) s.hi = e; else s.hi += (e - s.hi) * (1 - Math.exp(-dt / 1.2));
+    if(e < s.lo) s.lo = e; else s.lo += (e - s.lo) * (1 - Math.exp(-dt / 1.2));
+    const span = Math.max(0.06, s.hi - s.lo);
+    let n = Math.min(1, Math.max(0, (e - s.lo) / span));
+
+    // 2) gerakan acak halus
+    s.r += (-s.r / 0.22) * dt + 0.9 * Math.sqrt(dt) * gauss();
+    s.r = Math.max(-1, Math.min(1, s.r));
+    n = n * (1 - p.rnd) + (0.5 + s.r * 0.5) * p.rnd;
+    n = Math.min(1, Math.max(0, (n - 0.5) * 1.3 + 0.5));
+
+    // 3) anti-diam di atas
+    if(s.cool > 0) s.cool -= dt;
+    if(s.dip > 0){
+      s.dip -= dt;
+      n = Math.min(n, s.dipT);
+    } else {
+      if(n > 0.78) s.atas += dt; else s.atas = Math.max(0, s.atas - dt * 2);
+      if(s.atas > 0.12 + Math.random() * 0.12 && s.cool <= 0){
+        s.dip = 0.12 + Math.random() * 0.14;
+        s.dipT = 0.15 + Math.random() * 0.40;
+        s.atas = 0;
+        s.cool = 0.25 + Math.random() * 0.25;
+      }
+    }
+
+    let targetPx = p.lo + (p.hi - p.lo) * Math.min(1, Math.max(0, n));
+
+    // 4) anti-diam umum
+    if(Math.abs(specNilai[i] - s.prev) < 0.04) s.diam += dt; else s.diam = 0;
+    if(s.diam > 0.22){
+      s.r = (Math.random() < 0.5 ? -1 : 1) * (0.5 + Math.random() * 0.5);
+      s.diam = 0;
+    }
+    s.prev = specNilai[i];
+
+    targetPx = Math.min(SPEC_MAX_PX, Math.max(SPEC_MIN_PX, targetPx));
+    const tc = targetPx > specNilai[i] ? p.ta : p.tr;
+    specNilai[i] += (targetPx - specNilai[i]) * (1 - Math.exp(-dt / tc));
+    if(!isFinite(specNilai[i])) specNilai[i] = SPEC_MIN_PX;
+    bar.style.height = (specNilai[i] / SPEC_TINGGI_BOX * 100) + '%';
+  });
+}
+
+function startBars(){
+  setupAudio(); if(ac.state !== 'running') ac.resume();
+  if(raf) cancelAnimationFrame(raf);
+  waktuLalu = 0; sunyiAnalyser = 0;
+  specSt.forEach(s => { s.init = false; s.atas = 0; s.dip = 0; s.cool = 0; s.diam = 0; });
+  spekIdle = false;
+}
+function stopBars(){
+  if(raf) cancelAnimationFrame(raf); raf = null;
+  bars.forEach((bar,i) => { specNilai[i] = SPEC_MIN_PX; bar.style.height = SPEC_IDLE + '%'; });
+      }
+
+  
+
+
+
+
+
+    
+function fmt(s){
+  s = Math.max(0, Math.floor(Number.isFinite(s) ? s : 0));
+  return Math.floor(s/60) + '.' + String(s%60).padStart(2,'0');
+}
+
+/* ===== POTONG AUDIO ===== */
+let trimStart = 0;       // detik mulai (pilihan pengguna)
+let trimEnd = null;      // detik akhir (null = sampai habis)
+const potongMulai = document.getElementById('potongMulai');
+const potongAkhir = document.getElementById('potongAkhir');
+const potongInfo  = document.getElementById('potongInfo');
+const potongReset = document.getElementById('potongReset');
+const INFO_FORMAT = 'Geser bulatan putih di bawah untuk memotong lagu. Geser titik kuning untuk mengatur volume. Cubit untuk zoom, geser area kosong untuk bergeser.';
+
+// Rentang efektif yang dipakai preview & ekspor
+function rentang(){
+  const d = audio.duration;
+  if(!Number.isFinite(d) || d <= 0) return { s:0, e:0 };
+  let s = Math.min(Math.max(0, trimStart), d);
+  let e = (trimEnd == null) ? d : Math.min(trimEnd, d);
+  if(e - s < 0.5){ s = 0; e = d; }
+  return { s, e };
+}
+
+// "1.30" / "1:30" -> 90 detik, "5" -> 5 detik
+function parseWaktu(str){
+  str = (str || '').trim().replace(',', '.');
+  if(!str) return null;
+  let parts = str.split(/[:.]/);
+  if(parts.length > 2 || parts.some(p => p === '' || !/^\d+$/.test(p))) return NaN;
+  if(parts.length === 1) return parseInt(parts[0], 10);
+  return parseInt(parts[0], 10) * 60 + parseInt(parts[1], 10);
+}
+
+function infoPotong(pesan){
+  if(pesan){ potongInfo.textContent = pesan; return; }
+  const { s, e } = rentang();
+  if(e > 0 && (trimStart > 0 || trimEnd != null)){
+    potongInfo.textContent = 'Bagian terpilih: ' + fmt(s) + ' – ' + fmt(e) + ' (durasi hasil ' + fmt(e - s) + ')';
+  } else {
+    potongInfo.textContent = INFO_FORMAT;
+  }
+}
+
+function terapkanPotong(){
+  const d = audio.duration;
+  const a = parseWaktu(potongMulai.value);
+  const b = parseWaktu(potongAkhir.value);
+  if(Number.isNaN(a) || Number.isNaN(b)){
+    infoPotong('Format waktu salah. Contoh: 1.30 atau 5');
+    return;
+  }
+  const s = a == null ? 0 : a;
+  let e = b;
+  if(Number.isFinite(d) && d > 0){
+    if(s >= d){ infoPotong('Waktu mulai melebihi durasi lagu (' + fmt(d) + ').'); return; }
+    if(e != null && e > d) e = d;
+  }
+  if(e != null && e - s < 1){ infoPotong('Waktu akhir harus lebih besar dari waktu mulai (minimal 1 detik).'); return; }
+  trimStart = s;
+  trimEnd = e;
+  if(!audio.paused) audio.pause();
+  audio.currentTime = s;
+  update();
+  infoPotong();
+}
+potongMulai.addEventListener('change', terapkanPotong);
+potongAkhir.addEventListener('change', terapkanPotong);
+potongReset.addEventListener('click', () => {
+  potongMulai.value = ''; potongAkhir.value = '';
+  trimStart = 0; trimEnd = null;
+  if(!audio.paused) audio.pause();
+  audio.currentTime = 0;
+  update(); infoPotong();
+});
+
+function update(){
+  const { s, e } = rentang();
+  const t = audio.currentTime || 0;
+  if(e > s){
+    const rel = Math.min(Math.max(t - s, 0), e - s);
+    kiri.textContent = fmt(rel);
+    kanan.textContent = '– ' + fmt(e - s - rel);
+    isi.style.width = Math.min(100, rel / (e - s) * 100) + '%';
+  } else {
+    kiri.textContent = fmt(0);
+    kanan.textContent = '– 0.00';
+    isi.style.width = '0%';
+  }
+}
+audio.addEventListener('timeupdate', update);
+
+// Jaga batas akhir potongan saat preview (ekspor dijaga di renderCanvasFrame)
+function jagaBatas(){
+  if(!audio.paused && !sedangMerekam){
+    const { s, e } = rentang();
+    if(e > 0 && audio.currentTime >= e){
+      audio.pause();
+      audio.currentTime = s;
+      update();
+    }
+  }
+  requestAnimationFrame(jagaBatas);
+}
+requestAnimationFrame(jagaBatas);
+  /* ===== GESER DURASI LAGU (hanya preview, tidak mempengaruhi ekspor) ===== */
+const progArea = document.getElementById('progArea');
+let progSeret = false;
+function bolehGeserLagu(){
+  return !sedangMerekam && !modalEkspor.classList.contains('aktif');
+}
+function cariDariPosisi(e){
+  const { s, e: akhir } = rentang();
+  if(akhir <= s) return;
+  const r = progArea.getBoundingClientRect();
+  const p = Math.min(1, Math.max(0, (e.clientX - r.left) / r.width));
+  audio.currentTime = Math.min(s + p * (akhir - s), akhir - 0.05);
+  update();
+}
+progArea.addEventListener('pointerdown', e => {
+  if(!bolehGeserLagu()) return;
+  progSeret = true;
+  try { progArea.setPointerCapture(e.pointerId); } catch(err){}
+  cariDariPosisi(e);
+});
+progArea.addEventListener('pointermove', e => { if(progSeret && bolehGeserLagu()) cariDariPosisi(e); });
+progArea.addEventListener('pointerup', () => { progSeret = false; });
+progArea.addEventListener('pointercancel', () => { progSeret = false; });
+audio.addEventListener('loadedmetadata', () => { update(); infoPotong(); });
+
+play.addEventListener('click', async () => {
+  try {
+    if(!audio.src || audio.src === '') {
+      audio.src = 'DJ.mp3';
+      audio.load();
+    }
+    setupAudio();
+    if(ac.state !== 'running') await ac.resume();
+    
+    // Hubungkan kembali suara ke speaker saat mode play biasa
+    sambungSpeaker();
+    
+    if(audio.paused){
+      const { s, e } = rentang();
+      if(e > 0 && (audio.currentTime < s - 0.05 || audio.currentTime >= e - 0.05)) await geserKe(s);
+      await audio.play(); startBars();
+    }
+    else { audio.pause(); }
+  } catch(e){ alert('Gagal memutar musik: ' + e.message); }
+});
+
+inputJudul.addEventListener('input', () => { judul.textContent = inputJudul.value || ' '; aturJudul(); });
+
+let judulJalan = false, judulJarak = 0, judulFrak = 0, mulaiJudul = performance.now();
+const JEDA_JUDUL = 1500;       // diam dulu (milidetik)
+const KECEPATAN_JUDUL = 45;    // kecepatan jalan (px per detik)
+
+function aturJudul(){
+  judul.classList.remove('jalan');
+  judul.scrollLeft = 0;
+  judul.dataset.t = judul.textContent;
+  judulJalan = false;
+  if(judul.scrollWidth > judul.clientWidth + 1){
+    const gap = parseFloat(getComputedStyle(judul).fontSize) * 2.5;
+    judulJarak = judul.scrollWidth + gap;
+    judulJalan = true;
+    judul.classList.add('jalan');
+  }
+  mulaiJudul = performance.now();
+}
+function resetJudul(){
+  mulaiJudul = performance.now();
+  judulFrak = 0;
+  judul.scrollLeft = 0;
+  judul.style.setProperty('--k', 0);
+}
+function putarJudul(now){
+  if(judulJalan){
+    const siklus = JEDA_JUDUL + judulJarak / KECEPATAN_JUDUL * 1000;
+    const t = (now - mulaiJudul) % siklus;
+    judulFrak = t < JEDA_JUDUL ? 0 : (t - JEDA_JUDUL) / (siklus - JEDA_JUDUL);
+    judul.scrollLeft = judulFrak * judulJarak;
+    judul.style.setProperty('--k', Math.max(0, Math.min(1, judul.scrollLeft / 30, (judulJarak - judul.scrollLeft) / 30)));
+  } else {
+    judulFrak = 0;
+  }
+  requestAnimationFrame(putarJudul);
+}
+
+window.addEventListener('load', aturJudul);
+window.addEventListener('resize', aturJudul);
+if(document.fonts) document.fonts.ready.then(aturJudul);
+requestAnimationFrame(putarJudul);
+inputArtis.addEventListener('input', () => { artis.textContent = inputArtis.value || ' '; });
+document.getElementById('fileAudio').addEventListener('change', e => {
+  const f = e.target.files[0];
+  if(!f) return;
+  audioDefaultDipakai = false;
+  const lamaAudio = audio.src;
+  audio.src = URL.createObjectURL(f);
+  audio.load();
+  if(lamaAudio.startsWith('blob:')) URL.revokeObjectURL(lamaAudio);   // bebaskan memori lagu lama
+  potongMulai.value = ''; potongAkhir.value = '';
+  trimStart = 0; trimEnd = null;
+  update(); infoPotong();
+});
+// Foto besar dikecilkan dulu (sisi terpendek 1080px) supaya hemat memori
+const SISI_ALBUM = 1080;
+let urutanAlbum = 0;
+function pasangAlbum(url){
+  const lama = albumImg.src;
+  albumImg.src = url;
+  if(lama.startsWith('blob:')) URL.revokeObjectURL(lama);
+}
+document.getElementById('fileAlbum').addEventListener('change', e => {
+  const f = e.target.files[0];
+  if(!f) return;
+  const urutan = ++urutanAlbum;
+  const asli = URL.createObjectURL(f);
+  const pakaiAsli = () => { if(urutan === urutanAlbum) pasangAlbum(asli); else URL.revokeObjectURL(asli); };
+  if(f.type === 'image/gif'){ pakaiAsli(); return; }
+  const im = new Image();
+  im.onerror = pakaiAsli;
+  im.onload = () => {
+    const skala = SISI_ALBUM / Math.min(im.naturalWidth, im.naturalHeight);
+    if(!(skala < 1)){ pakaiAsli(); return; }
+    try {
+      const k = document.createElement('canvas');
+      k.width = Math.round(im.naturalWidth * skala);
+      k.height = Math.round(im.naturalHeight * skala);
+      const g = k.getContext('2d');
+      g.imageSmoothingQuality = 'high';
+      g.drawImage(im, 0, 0, k.width, k.height);
+      k.toBlob(b => {
+        k.width = k.height = 0;
+        if(!b){ pakaiAsli(); return; }
+        URL.revokeObjectURL(asli);
+        if(urutan === urutanAlbum) pasangAlbum(URL.createObjectURL(b));
+      }, f.type === 'image/jpeg' ? 'image/jpeg' : 'image/png', 0.95);
+    } catch(err){ pakaiAsli(); }
+  };
+  im.src = asli;
+});
+
+function tungguGambar(img){
+  return new Promise((resolve) => {
+    if(img.complete && img.naturalWidth){ resolve(); return; }
+    img.onload = resolve;
+    img.onerror = resolve;
+  });
+}
+
+document.getElementById('rekam').addEventListener('click', async () => {
+  const status = document.getElementById('status');
+  const btn = document.getElementById('rekam');
+  const stopBtn = document.getElementById('stop');
+  const link = document.getElementById('download');
+
+  let stream = null, dest = null;
+
+  try {
+    if(!HTMLCanvasElement.prototype.captureStream){
+      throw Error('Browser HP tidak mendukung fitur perekaman Canvas.');
+    }
+    if(!audio.src || audio.src === '') {
+      audio.src = 'DJ.mp3';
+      audio.load();
+    }
+
+    btn.disabled = true; stopBtn.disabled = true; link.style.display = 'none';
+    // bebaskan memori video hasil ekspor sebelumnya
+    if(link.href.startsWith('blob:')){ URL.revokeObjectURL(link.href); link.removeAttribute('href'); }
+    dibatalkan = false;
+    status.textContent = 'Mengekspor video...';
+    modalEkspor.classList.add('aktif');
+    modalBar.style.width = '0%';
+    modalPersen.textContent = '0%';
+
+    await Promise.all([tungguGambar(imgKerangka), tungguGambar(albumImg)]);
+    if(currentAspect === '9:16') await tungguGambar(imgMentahan);
+
+    // Decode gambar dulu, supaya frame pertama tidak berat
+    await Promise.all(
+      [imgKerangka, albumImg, currentAspect === '9:16' ? imgMentahan : null]
+        .filter(Boolean)
+        .map(im => im.decode ? im.decode().catch(()=>{}) : null)
+    );
+
+    setupAudio();
+    await ac.resume();
+    // Putuskan jalur suara ke speaker HP agar tidak bising saat rekam, tapi tetap terekam ke file video
+    try { gainNode.disconnect(ac.destination); } catch(err){}
+
+    // Tunggu animasi pop-up selesai, lalu panaskan audio secara senyap
+    await new Promise(r => setTimeout(r, 350));
+    const awalPotong = rentang().s;
+    const akhirPotong = rentang().e;
+    try {
+      audio.pause();
+      audio.currentTime = awalPotong;
+      await audio.play();
+      await new Promise(r => setTimeout(r, 150));
+      audio.pause();
+    } catch(err){}
+    if(Math.abs(audio.currentTime - awalPotong) > 0.01) audio.currentTime = awalPotong;
+    await new Promise(r => {
+      if(!audio.seeking) return r();
+      audio.addEventListener('seeked', r, { once:true });
+      setTimeout(r, 500);
+    });
+
+    let targetWidth = 1080, targetHeight = 1920;
+    if(currentAspect === '9:16'){
+      if(pilihanRes === 'sd'){ targetWidth = 480; targetHeight = 854; }
+      else if(pilihanRes === 'hd'){ targetWidth = 720; targetHeight = 1280; }
+      else { targetWidth = 1080; targetHeight = 1920; }
+    } else {
+      if(pilihanRes === 'sd'){ targetWidth = 854; targetHeight = 480; }
+      else if(pilihanRes === 'hd'){ targetWidth = 1280; targetHeight = 720; }
+      else { targetWidth = 1920; targetHeight = 1080; }
+    }
+
+    const canvas = document.createElement('canvas');
+    canvas.width = targetWidth; canvas.height = targetHeight;
+    const ctx = canvas.getContext('2d', { willReadFrequently: true });
+const KOREKSI_KECERAHAN = true;
+const FRAME_AWAL_TANPA_KOREKSI = 3;
+let nomorKirim = 0, terakhirKirim = 0;
+
+stream = canvas.captureStream(0);
+const trackVideo = stream.getVideoTracks()[0];
+    
+    dest = ac.createMediaStreamDestination();
+    // rekaman suara diambil SESUDAH volume, jadi mengikuti bar volume
+    gainNode.connect(dest);
+    dest.stream.getAudioTracks().forEach(track => stream.addTrack(track));
+
+    function posisi(el){
+      const r = el.getBoundingClientRect();
+      const w = wadah.getBoundingClientRect();
+      return { 
+        x:(r.left-w.left)*(canvas.width/w.width), 
+        y:(r.top-w.top)*(canvas.height/w.height), 
+        w:r.width*(canvas.width/w.width), 
+        h:r.height*(canvas.height/w.height), 
+        sx:canvas.width/w.width, 
+        sy:canvas.height/w.height 
+      };
+    }
+
+    function kotakBulat(x,y,w,h,r){
+      ctx.beginPath();
+      if(ctx.roundRect) ctx.roundRect(x, y, w, h, Math.max(0, Math.min(r, w/2, h/2)));
+      else ctx.rect(x,y,w,h);
+    }
+
+    function gambarTeks(el, teks){
+      const p = posisi(el);
+      const css = getComputedStyle(el);
+      const fontSize = parseFloat(css.fontSize) * p.sy;
+      const jalan = (el === judul && judulJalan);
+
+      ctx.save();
+      ctx.beginPath(); ctx.rect(p.x, p.y, p.w, p.h); ctx.clip();
+      ctx.font = `${css.fontWeight} ${fontSize}px Arial, sans-serif`;
+      ctx.textBaseline = 'top';
+      if(jalan){
+      const jarak = ctx.measureText(teks).width + fontSize * 2.5;
+        const x = p.x - judulFrak * jarak;
+        const pudar = ctx.createLinearGradient(p.x, 0, p.x + p.w, 0);
+                const geser = judulFrak * jarak;
+        const k = Math.max(0, Math.min(1, geser / (30 * p.sx), (jarak - geser) / (30 * p.sx)));
+        pudar.addColorStop(0, `rgba(255,255,255,${1 - k})`);
+        pudar.addColorStop(0.03 * k, 'rgba(255,255,255,1)');
+        pudar.addColorStop(0.94, 'rgba(255,255,255,1)');
+        pudar.addColorStop(1, 'rgba(255,255,255,0)');
+        ctx.fillStyle = pudar;
+        ctx.fillText(teks, x, p.y);
+        ctx.fillText(teks, x + jarak, p.y);
+      } else {
+        ctx.fillStyle = css.color;
+        ctx.fillText(teks || ' ', p.x, p.y);
+      }
+      ctx.restore();
+    }
+
+    function gambarWaktu(el, teks, rata='left'){
+      const p = posisi(el);
+      const css = getComputedStyle(el);
+      const fontSize = parseFloat(css.fontSize) * p.sy;
+
+      ctx.save();
+      ctx.fillStyle = css.color || '#ffffff8c';
+      ctx.font = `${css.fontWeight || '600'} ${fontSize}px Arial, sans-serif`;
+      ctx.textBaseline = 'top';
+      ctx.textAlign = rata;
+      let x = p.x;
+      if(rata === 'right') x = p.x + p.w;
+      if(rata === 'center') x = p.x + p.w/2;
+      ctx.fillText(teks || '0.00', x, p.y);
+      ctx.restore();
+    }
+
+    let lapisStatis = null;   // kerangka + glow + foto album (tidak berubah selama ekspor)
+    let persenTerakhir = -1;
+
+    function renderCanvasFrame(){
+      if(!sedangMerekam) return;
+      update();
+      ctx.clearRect(0,0,canvas.width,canvas.height);
+
+      if(isAir){
+        gambarAir(ctx, canvas.width, canvas.height);
+      } else {
+      if(lapisStatis){
+        ctx.drawImage(lapisStatis, 0, 0);
+      } else {
+      ctx.save();
+      ctx.filter = 'none';
+
+      if(currentAspect === '9:16'){
+        ctx.drawImage(imgKerangka, 0, 0, canvas.width, canvas.height);
+        if(imgMentahan.complete && imgMentahan.naturalWidth) ctx.drawImage(imgMentahan, 0, 0, canvas.width, canvas.height);
+      } else {
+        ctx.drawImage(imgKerangka, 0, 0, canvas.width, canvas.height);
+      }
+
+      // Glow warna album (blend "screen" seperti di preview)
+      ctx.save();
+      const pg = posisi(glowEl);
+      ctx.globalCompositeOperation = 'screen';
+      ctx.globalAlpha = 0.85;
+      ctx.drawImage(glowEl, pg.x, pg.y, pg.w, pg.h);
+      ctx.restore();
+
+      if(albumImg.complete && albumImg.naturalWidth){
+        const albumBox = document.querySelector('.album');
+        const p = posisi(albumBox);
+        const radius = parseFloat(getComputedStyle(albumBox).borderRadius) * p.sx;
+        const sisi = Math.min(albumImg.naturalWidth, albumImg.naturalHeight);
+        kotakBulat(p.x, p.y, p.w, p.h, radius);
+        ctx.clip();
+        ctx.drawImage(albumImg, (albumImg.naturalWidth-sisi)/2, (albumImg.naturalHeight-sisi)/2, sisi, sisi, p.x, p.y, p.w, p.h);
+      }
+      ctx.restore();
+
+      // simpan hasilnya sebagai lapisan statis
+      lapisStatis = document.createElement('canvas');
+      lapisStatis.width = canvas.width;
+      lapisStatis.height = canvas.height;
+      lapisStatis.getContext('2d').drawImage(canvas, 0, 0);
+      }
+
+      gambarTeks(judul, judul.textContent);
+      gambarTeks(artis, artis.textContent);
+      gambarWaktu(kiri, kiri.textContent, 'left');
+      gambarWaktu(kanan, kanan.textContent, currentAspect === '16:9' ? 'right' : 'left');
+
+      bars.forEach(bar => {
+        const p = posisi(bar);
+        const css = getComputedStyle(bar);
+        ctx.fillStyle = css.backgroundColor;
+        kotakBulat(p.x, p.y, p.w, p.h, parseFloat(css.borderRadius)*p.sx);
+        ctx.fill();
+      });
+
+      const progressLagu = document.querySelector('.progress-lagu');
+      const pp = posisi(progressLagu);
+      const cssP = getComputedStyle(progressLagu);
+      ctx.save();
+      kotakBulat(pp.x, pp.y, pp.w, pp.h, parseFloat(cssP.borderRadius)*pp.sx);
+      ctx.clip();
+      ctx.fillStyle = cssP.backgroundColor;
+      ctx.fillRect(pp.x, pp.y, pp.w, pp.h);
+
+      const pf = posisi(isi);
+      ctx.fillStyle = getComputedStyle(isi).backgroundColor;
+      ctx.fillRect(pf.x, pf.y, pf.w, pf.h);
+      ctx.restore();
+
+      {
+  const imIkon = (currentAspect === '9:16' ? ikonVol : ikonVolH)[ikonAktif];
+  if(imIkon && imIkon.complete && imIkon.naturalWidth) ctx.drawImage(imIkon, 0, 0, canvas.width, canvas.height);
+      }
+
+      // Bar volume (hanya mode 9:16)
+      {
+        const volTrack = document.querySelector('.volume-track');
+        const pt = posisi(volTrack);
+        const cssT = getComputedStyle(volTrack);
+        ctx.save();
+        kotakBulat(pt.x, pt.y, pt.w, pt.h, parseFloat(cssT.borderRadius)*pt.sx);
+        ctx.clip();
+        ctx.fillStyle = cssT.backgroundColor;
+        ctx.fillRect(pt.x, pt.y, pt.w, pt.h);
+
+        const pv = posisi(volIsi);
+        ctx.fillStyle = getComputedStyle(volIsi).backgroundColor;
+        ctx.fillRect(pv.x, pv.y, pv.w, pv.h);
+        ctx.restore();
+      }
+      }
+              const jedaFrame = 1000 / pilihanFps;
+      const nowMs = performance.now();
+      const kirimFrame = sedangMerekam && (nowMs - terakhirKirim >= jedaFrame - 3);
+      const pakaiKoreksi = KOREKSI_KECERAHAN && !(kirimFrame && nomorKirim < FRAME_AWAL_TANPA_KOREKSI);
+
+      if(pakaiKoreksi){
+        ctx.save();
+        ctx.globalCompositeOperation = 'multiply';
+        ctx.fillStyle = 'rgb(219,219,219)';
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+        ctx.globalCompositeOperation = 'lighter';
+        ctx.fillStyle = 'rgb(16,16,16)';
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+        ctx.restore();
+      }
+
+      if(kirimFrame){
+        terakhirKirim = nowMs;
+        nomorKirim++;
+        trackVideo.requestFrame();
+      }
+      
+      // Berhenti otomatis saat mencapai titik akhir potongan
+      if(!audio.paused && recorder && recorder.state === 'recording' && audio.currentTime >= akhirPotong - 0.02){
+        sedangMerekam = false;
+        audio.pause();
+        stopBars();
+        recorder.stop();
+        return;
+      }
+
+      if(akhirPotong > awalPotong){
+        let persen = Math.min(100, Math.max(0, Math.floor(((audio.currentTime - awalPotong) / (akhirPotong - awalPotong)) * 100)));
+        if(persen !== persenTerakhir){
+          persenTerakhir = persen;
+          modalBar.style.width = persen + '%';
+          modalPersen.textContent = persen + '%';
+        }
+      }
+
+      frameRaf = requestAnimationFrame(renderCanvasFrame);
+    }
+
+    // Pemanasan: gambar beberapa frame dulu (belum direkam)
+    resetJudul();
+    sedangMerekam = true;
+    for(let i = 0; i < 8; i++){
+      renderCanvasFrame();
+      cancelAnimationFrame(frameRaf);
+      await new Promise(r => requestAnimationFrame(r));
+    }
+    sedangMerekam = false;
+
+    chunks = [];
+    // Utamakan MP4 (H.264) karena WhatsApp tidak menerima WebM
+    const daftarFormat = [
+      'video/mp4;codecs=avc1.42E01E,mp4a.40.2',
+      'video/mp4;codecs=avc1,mp4a.40.2',
+      'video/mp4',
+      'video/webm;codecs=vp8,opus',
+      'video/webm'
+    ];
+    const formatDipakai = daftarFormat.find(f => MediaRecorder.isTypeSupported(f));
+    let options = formatDipakai ? { mimeType: formatDipakai, videoBitsPerSecond: 8000000 } : { videoBitsPerSecond: 8000000 };
+
+    recorder = new MediaRecorder(stream, options);
+    recorder.ondataavailable = e => { if(e.data.size > 0) chunks.push(e.data); };
+    
+    recorder.onstop = () => {
+      cancelAnimationFrame(frameRaf);
+      sambungSpeaker();
+      try { gainNode.disconnect(dest); } catch(err){}
+      modalEkspor.classList.remove('aktif');
+
+      // Kalau dibatalkan: buang hasil, jangan munculkan tombol unduh
+      if(dibatalkan){
+        chunks = [];
+        btn.disabled = false; stopBtn.disabled = true;
+        return;
+      }
+      
+      const mime = recorder.mimeType.includes('mp4') ? 'video/mp4' : 'video/webm';
+      const ext = recorder.mimeType.includes('mp4') ? 'mp4' : 'webm';
+      const blob = new Blob(chunks, { type: mime });
+      chunks = [];
+      const url = URL.createObjectURL(blob);
+      
+      link.href = url;
+      link.download = `video-${isAir ? 'airglass-' : ''}${currentAspect.replace(':','-')}.${ext}`;
+      link.style.display = 'inline-flex';
+      status.textContent = 'Ekspor selesai! Silakan unduh video.';
+      btn.disabled = false; stopBtn.disabled = true;
+    };
+
+    if(Math.abs(audio.currentTime - awalPotong) > 0.01) audio.currentTime = awalPotong;
+    sedangMerekam = true;
+    resetJudul();
+    recorder.start(250);
+    renderCanvasFrame();
+
+        // Pre-roll (16:9 dan 9:16): biarkan encoder pemanasan dulu sebelum lagu mulai
+    {
+      await new Promise(r => setTimeout(r, 700));
+      if(!sedangMerekam) return; // kalau dibatalkan saat pre-roll
+    }
+
+        resetJudul();
+    await audio.play();
+    startBars();
+    stopBtn.disabled = false;
+
+    audio.onended = () => {
+      if(sedangMerekam) {
+        sedangMerekam = false;
+        stopBars();
+        recorder.stop();
+      }
+    };
+
+  } catch(e) {
+    status.textContent = 'Gagal: ' + e.message;
+    sambungSpeaker();
+    modalEkspor.classList.remove('aktif');
+    btn.disabled = false; stopBtn.disabled = true; sedangMerekam = false;
+  }
+});
+
+// Tombol Batal Ekspor
+btnBatalEkspor.addEventListener('click', () => {
+  if(recorder && recorder.state === 'recording') {
+    dibatalkan = true;
+    sedangMerekam = false;
+    audio.pause();
+    sambungSpeaker();
+    stopBars();
+    recorder.stop();
+    modalEkspor.classList.remove('aktif');
+    status.textContent = 'Ekspor dibatalkan.';
+    document.getElementById('rekam').disabled = false;
+    document.getElementById('stop').disabled = true;
+  }
+});
+
+document.getElementById('stop').addEventListener('click', () => {
+  if(recorder && recorder.state === 'recording') {
+    sedangMerekam = false;
+    audio.pause();
+    sambungSpeaker();
+    stopBars();
+    recorder.stop();
+    modalEkspor.classList.remove('aktif');
+  }
+});
+
+// SIMPAN VIDEO DI APK (Capacitor): tulis ke cache lalu buka menu bagikan/simpan
+document.getElementById('download').addEventListener('click', async (e) => {
+  const isNative = window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform();
+  if(!isNative) return;
+  e.preventDefault();
+  const el = e.currentTarget;
+  const status = document.getElementById('status');
+  try {
+    const { Filesystem, Share } = window.Capacitor.Plugins;
+    status.textContent = 'Menyiapkan file video...';
+    const blob = await (await fetch(el.href)).blob();
+    const nama = el.download || 'video.webm';
+    const CH = 3 * 1024 * 1024; // kelipatan 3 supaya base64 tidak rusak
+    for(let o = 0, i = 0; o < blob.size; o += CH, i++){
+      const data = await new Promise(res => {
+        const r = new FileReader();
+        r.onload = () => res(r.result.split(',')[1]);
+        r.readAsDataURL(blob.slice(o, o + CH));
+      });
+      if(i === 0) await Filesystem.writeFile({ path: nama, data: data, directory: 'CACHE' });
+      else await Filesystem.appendFile({ path: nama, data: data, directory: 'CACHE' });
+    }
+    let { uri } = await Filesystem.getUri({ path: nama, directory: 'CACHE' });
+
+    // Perbaiki header durasi MP4 (hasil MediaRecorder sering terbaca 3 detik)
+    if(/\.mp4$/i.test(nama) && window.Capacitor.Plugins.Remux){
+      try {
+        status.textContent = 'Memperbaiki durasi video...';
+        const namaFix = 'fix-' + nama;
+        const inPath = uri.replace('file://', '');
+        const outPath = inPath.replace(nama, namaFix);
+        await window.Capacitor.Plugins.Remux.fix({ input: inPath, output: outPath });
+        const hasil = await Filesystem.getUri({ path: namaFix, directory: 'CACHE' });
+        uri = hasil.uri;
+      } catch(errFix){
+        status.textContent = 'Perbaikan durasi gagal, memakai file asli: ' + (errFix.message || errFix);
+      }
+    }
+
+    // 1) Simpan ke galeri (album "FharidPlayer")
+    let tersimpan = false;
+    try {
+      const { Media } = window.Capacitor.Plugins;
+      const NAMA_ALBUM = 'FharidPlayer';
+      let { albums } = await Media.getAlbums();
+      let album = (albums || []).find(a => a.name === NAMA_ALBUM);
+      if(!album){
+        await Media.createAlbum({ name: NAMA_ALBUM });
+        ({ albums } = await Media.getAlbums());
+        album = (albums || []).find(a => a.name === NAMA_ALBUM);
+      }
+      await Media.saveVideo({
+        path: uri,
+        albumIdentifier: album.identifier,
+        fileName: nama.replace(/\.[^.]+$/, '')
+      });
+      tersimpan = true;
+      status.textContent = 'Video tersimpan di galeri (album ' + NAMA_ALBUM + ').';
+    } catch(errGaleri){
+      status.textContent = 'Gagal simpan ke galeri: ' + (errGaleri.message || errGaleri);
+    }
+
+    // 2) Buka menu bagikan (WhatsApp dll.)
+    try {
+      await Share.share({ title: nama, files: [uri] });
+    } catch(errShare){ /* dibatalkan, abaikan */ }
+  } catch(err){
+    status.textContent = 'Gagal menyimpan: ' + (err.message || err);
+  }
+});
+
+
+/* ===== MODE AIR GLASS: preview & ekspor memakai gambar yang sama ===== */
+const airCanvas = document.getElementById('airCanvas');
+const airCache = {};
+
+// Posisi elemen (ukuran dasar 1080x1920 dan 1920x1080)
+function tataAir(){
+  return currentAspect === '9:16' ? {
+    W:1080, H:1920, card:[122,188,836,1500,108], art:[178,250,724,36],
+    teks:[186,1032,590,56], font:[43,36,29], eq:[832,1065,11,6],
+    prog:[186,1152,708,19], waktu:1193, ctrl:[333,540,752,1328], jeda:[29,9,92],
+    vol:[248,1466,560,20], spk:[207,874], pil:[542,1578]
+  } : {
+    W:1920, H:1080, card:[98,123,1722,835,112], art:[168,183,712,30],
+    teks:[930,180,613,67], font:[46,39,38], eq:[1665,238,15,8],
+    prog:[930,336,826,17], waktu:384, ctrl:[1172,1345,1518,546], jeda:[25,15,91],
+    vol:[998,740,675,17], spk:[954,1728], pil:[1348,852]
+  };
+}
+
+function kotak(c,x,y,w,h,r){
+  r = Math.max(0, Math.min(r, w/2, h/2));
+  c.beginPath();
+  c.moveTo(x+r,y);
+  c.arcTo(x+w,y,x+w,y+h,r); c.arcTo(x+w,y+h,x,y+h,r);
+  c.arcTo(x,y+h,x,y,r); c.arcTo(x,y,x+w,y,r);
+  c.closePath();
+}
+function isiKotak(c,x,y,w,h,r,warna){ kotak(c,x,y,w,h,r); c.fillStyle = warna; c.fill(); }
+function garisAir(c,x,y,w,h,porsi,warna){
+  c.save();
+  kotak(c,x,y,w,h,h/2); c.clip();
+  c.fillStyle = 'rgba(255,255,255,.28)'; c.fillRect(x,y,w,h);
+  c.fillStyle = warna; c.fillRect(x,y,w*porsi,h);
+  c.restore();
+}
+function segitiga(c,x,y,w,h,arah){
+  c.beginPath();
+  c.moveTo(x - arah*w/2, y - h/2); c.lineTo(x + arah*w/2, y); c.lineTo(x - arah*w/2, y + h/2);
+  c.closePath(); c.fill(); c.stroke();
+}
+const adaIkonKiri = {};
+function ikonVolumeAir(c,L,y){
+  const im = (currentAspect === '9:16' ? ikonVol : ikonVolH)[ikonAktif];
+  if(!im || !im.complete || !im.naturalWidth){
+    speaker(c,L.spk[0],y,0); speaker(c,L.spk[1]-8,y,2); return;
+  }
+  c.drawImage(putihkan(im,L),0,0);
+  // kalau mentahan tidak berisi speaker kiri, tetap gambar speaker kiri
+  if(!(im.src in adaIkonKiri)){
+    const k = document.createElement('canvas'); k.width = L.W; k.height = L.H;
+    const g = k.getContext('2d'); g.drawImage(im,0,0,L.W,L.H);
+    try {
+      const d = g.getImageData(L.spk[0]-30, y-30, 60, 60).data;
+      let n = 0; for(let i=3;i<d.length;i+=4) if(d[i] > 40) n++;
+      adaIkonKiri[im.src] = n > 40;
+    } catch(err){ adaIkonKiri[im.src] = true; }
+  }
+  if(!adaIkonKiri[im.src]) speaker(c,L.spk[0],y,0);
+}
+function speaker(c,x,y,gelombang){
+  c.fillStyle = c.strokeStyle = 'rgba(255,255,255,.55)';
+  c.beginPath();
+  [[-16,-8],[-6,-8],[8,-21],[8,21],[-6,8],[-16,8]].forEach((q,i) => c[i?'lineTo':'moveTo'](x+q[0], y+q[1]));
+  c.closePath(); c.fill();
+  c.lineWidth = 4;
+  for(let i=0;i<gelombang;i++){ c.beginPath(); c.arc(x+10, y, 9+i*10, -0.8, 0.8); c.stroke(); }
+}
+
+// Lapisan diam: latar blur, kartu kaca, foto album
+function lapisAir(W,H,L){
+  const kunci = W+'x'+H, lama = airCache[kunci];
+  if(lama && lama.src === albumImg.src) return lama.cv;
+  const cv = document.createElement('canvas'); cv.width = W; cv.height = H;
+  const c = cv.getContext('2d');
+  c.imageSmoothingQuality = 'high';
+  const siap = albumImg.complete && albumImg.naturalWidth;
+  const nw = albumImg.naturalWidth, nh = albumImg.naturalHeight, sisi = Math.min(nw,nh);
+  c.fillStyle = '#2b2725'; c.fillRect(0,0,W,H);
+  if(siap){
+    const kecil = document.createElement('canvas'); kecil.width = kecil.height = 24;
+    kecil.getContext('2d').drawImage(albumImg,(nw-sisi)/2,(nh-sisi)/2,sisi,sisi,0,0,24,24);
+    const sedang = document.createElement('canvas'); sedang.width = sedang.height = 96;
+    const m = sedang.getContext('2d'); m.imageSmoothingQuality = 'high';
+    m.drawImage(kecil,0,0,96,96);
+    const besar = Math.max(W,H)*1.15;
+    c.drawImage(sedang,(W-besar)/2,(H-besar)/2,besar,besar);
+  }
+  c.fillStyle = 'rgba(0,0,0,.5)'; c.fillRect(0,0,W,H);
+  c.scale(W/L.W, H/L.H);
+  const [x,y,w,h,r] = L.card;
+  c.save();
+  c.shadowColor = 'rgba(0,0,0,.45)'; c.shadowBlur = 60; c.shadowOffsetY = 20;
+  isiKotak(c,x,y,w,h,r,'rgba(255,255,255,.11)');
+  c.restore();
+  const tepi = c.createLinearGradient(x,y,x+w,y+h);
+  tepi.addColorStop(0,'rgba(255,255,255,.65)');
+  tepi.addColorStop(.3,'rgba(255,255,255,.12)');
+  tepi.addColorStop(.7,'rgba(255,255,255,.10)');
+  tepi.addColorStop(1,'rgba(255,255,255,.55)');
+  kotak(c,x,y,w,h,r); c.strokeStyle = tepi; c.lineWidth = 4; c.stroke();
+  if(siap){
+    const [ax,ay,a] = L.art;
+    c.save(); kotak(c,ax,ay,a,a,L.art[3]); c.clip();
+    c.drawImage(albumImg,(nw-sisi)/2,(nh-sisi)/2,sisi,sisi,ax,ay,a,a);
+    c.restore();
+  }
+  airCache[kunci] = { src: siap ? albumImg.src : '', cv };
+  return cv;
+}
+
+// Teks panjang berjalan otomatis, tepi kiri-kanan memudar seperti versi lama
+const kanvasTeks = document.createElement('canvas');
+function teksAir(c,teks,x,y,lebar,font,warna){
+  c.save();
+  c.font = font; c.fillStyle = warna; c.textBaseline = 'top';
+  const p = c.measureText(teks).width;
+  if(p <= lebar){ c.fillText(teks,x,y); c.restore(); return; }
+  const jarak = p + 100, diam = 1500, lama = jarak/45*1000;
+  const t = (performance.now() - mulaiJudul) % (diam + lama);
+  const g = t < diam ? 0 : (t-diam)/lama*jarak;
+  const k = Math.max(0, Math.min(1, g/30, (jarak-g)/30));
+  kanvasTeks.width = lebar; kanvasTeks.height = 70;
+  const q = kanvasTeks.getContext('2d');
+  q.font = font; q.fillStyle = warna; q.textBaseline = 'top';
+  q.fillText(teks,-g,5); q.fillText(teks,jarak-g,5);
+  const pudar = q.createLinearGradient(0,0,lebar,0);
+  pudar.addColorStop(0, 'rgba(0,0,0,'+(1-k)+')');
+  pudar.addColorStop(0.08*k, '#000');
+  pudar.addColorStop(0.86, '#000');
+  pudar.addColorStop(1, 'rgba(0,0,0,0)');
+  q.globalCompositeOperation = 'destination-in';
+  q.fillStyle = pudar; q.fillRect(0,0,lebar,70);
+  c.drawImage(kanvasTeks, x, y-5);
+  c.restore();
+}
+
+// Mentahan volume diwarnai putih khusus Air Glass
+const fotoTegak = new Image(); fotoTegak.src = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAABDgAAAeACAYAAAArYecKAAAAAXNSR0IArs4c6QAAAARzQklUCAgICHwIZIgAACAASURBVHic7MEBAQAAAICQ/q/uCAoAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAIDZu9fgqs/7XvTPWlq634WWhIRAiIu5xhBjCxJ8SynEPr7UofHd2HGhceIm6Uya3ZwXOTM90+zu3ZOTvmhnkumktVvndjyl9rZrjAlxaEzdgG2ZqwhC1gVJCMESa0lLV3RZ67ww7O2dps29OPHnM/MfadZo/s/6P2/+mu88v98PAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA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PjIyMlJZWVl5880337xixYqmEELeO24dDf828IitW7fu2jVr1qwtLy8vT6VSqZMnT7Zdmr4SaWxsbKqtra2NxWKxZDKZHB4eTsdisdk5c+aUlpSUFEej0Wgmk8mk0+mRoaGh8SDgAADe4wQcAPC/TKdSqdTlkpNFixYtKikpKQshRI4ePdqaTCaTmUwmU15eXr5ixYqV8+bNq0omk+Pf/e53v9vW1nZyZmZm5qabbrrhhhtuuGnevHnxcKm85c4777x927ZtDy1dunRRCCEWQoiuXr166V133XXnypUrV4YQwr/8y7+8euzYscPnzp0baWxsbGhqamq6XLrS2dnZOTAw0D84ODhdU1NTV11dXR2LxWLj4+PjY2NjI3l5eT9L3w8AgN9IAg4AeIfW1tbWoaGhoWw2m12zZs3auXPnVocQoi0tLW+ePXt2IJPJZKLRaPSmm266saGhoSGEEH355Zf37969e8+5c+cGSkpKSmOxWE40Gs2EELIf+tCHbvrYxz72sc997nOf27p160ebmprmhRCiubm5eXV1dfMqKioqurq6ul544YUXWltbT4YQLjY3N69btmzZVQUFBQXZbDbb1tZ2srOzsyeEML148eKlDQ0NDXl5eXmnT58+ffbs2YGJiYnpK7lnAADvBrquA8A7vP76668nEomP1tXV1a1YsWJFY2PjwlOnTh1PJBKDLS0tLWvXrl1TV1dXd+211157880339jf39/T29t7/qWXXnpp+fLlV6XT6ZH9+/fv7+3tHWpubr7m0Ucf/b2NGzdurKysrNy+ffuOqamp6aeffnpnR0dH7+7du3cXFBQUHD58+PDrr79+4Pz586mFCxcuuPnmmz+0aNGiRbm5ubmdnZ2dJ06c+OHw8HAqHo8XLl++fHl9fX19bm5ubnt7e/vp06dPp1Kpi1d63wAArrScn/wnAPDeceHChaHNmzdvamxsbCwuLi7u7u7uPnLkyPGhoaHhycnJsebm5vV1dXV1RUVFRZWVlZUnT55sTyaTZzo6OhL9/f09r7766qs9PT3tS5YsadqxY8djt9xyyy01NTU1sVgsVlFRUdHU1NSUSqWSvb29HR0dHe0nT55se+ONN147evRoVzwej915552/u3Xr1o/Mnz9/fiwWi+3atWvXc88993xXV9eZxYsXL7nzzjt/Z/Xq1aui0Wj0+eef/6d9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AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAOLkXRWp+M1PreRMAAAAASUVORK5CYII=';
+const fotoDatar = new Image(); fotoDatar.src = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAB4AAAAQ4CAYAAADo08FDAAAAAXNSR0IArs4c6QAAAARzQklUCAgICHwIZIgAACAASURBVHic7MEBAQAAAICQ/q/uCAoAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAIDZu9MnO6v7TuDPXbr79nLV+6LuVmvfUGtHSJaJQAiMhRAYMJjF4AX7ZSaVqkkyLz1Vmcw/kKUSv4iXwVDGWCGWMRYQhFiFAENLSE3v6lWt3u/t28vdel6AMzOeeIwnYInU51N16r56nnPO79VT53vPOQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAHw2hK70AAAAAACAT1XoN36XPmoAAPwHJAAGAAAAgP84Qr/RCmtra5dVVlZWlJWVlS4tLWWnpqZmpj80FwRB/qMmFAYA+A9CAAwAAAAAn32hIAjC9fX11Zs3b75m586dOzdt2rSxqqqqurS0tLS4uDgWjUYL8vl8fnFxcXF+fn4+kUgkBwYGBt5///2z77333q/OnTt3MQiChUAYDADwmSYABgAAAIDPrlBVVVV88+bN2w4cOHBg+/bt21atWrW6sbFxeXV1dXUsFouFw+Hwbz60tLS0lM1ms8lkMjk6Ojo6NDQ09MEHH3zw+uuvv3H69OnXu7q6BoIgSF+B+QAA8O8kAAYAAACAz6biXbt2XXP77bfffujQoYPr16/fUF1dXV1QUFAQCoVCS0tLS0HwYdibz+fz2Ww2Gw6Hw5FIJBL6SBAEQSgUCuXz+XwqlUoNDQ0NvfXWW28fP378+GuvvXZqYGDgchAE2Ss6SwAAfi8CYAAAAAD4jFm7du26u++++0u33HLLF1pbW1vr6urqIpFIJAiCIJFIJDo7OzvPnj177uLFi30TExPjk5OT0wsLC/ORSCRSVlYWr66urmxoaFi+cePGTdu2bWttaGhYXlBQUBAEQZBKpVJ9fX19r7/++utPPfXUsTfffPOVycnJxJWdMQAAH5cAGAAAAAA+Q1pbW7d985vf/Podd9xxR0tLS0tBQUFBJpPJdHZ2dr700ksvvfXWW2/39vZ2jYyMjExPT0/lcrn5sbGxxeDDnbyhIAgKKyoqYqWlpWU1NTW1K1euXHHNNddsOXDgwB/t2bNnT1VVVVU4HA4nEonE6dOnT3/ve9/7/vHjx3+RSCQmr/DUAQAAAAAAAP7DKLnlllsO/eM//uP3BgcHB7PZbHZpaWmpt7e392/+5m/+5o477rhj/fr1a4IgKAl+v40f0Xg8Xn3ddddd+8d//Mf/6YUXXnghmUwml5aWllKpVOqNN95440//9E//9KN3Rz+dqQEA8EmxAxgAAAAArn4ld9111xe//e1vf2vv3r17KyoqKhKJROLUqVOnnnrqqZ++8sorr/X09PQHQZAOgiBUW1tbt23bttYtW7ZsbmhoaKyurq4qKSkpyWaz2ZmZmcT4+Ph4T09Pz9mzZ9vOnj3bHQTBfBAEoWXLllXs3Llzy6233nrbnXfeece6devWBUEQ9PX19f3kJz956vvf//4POjo6ugL3AgMAAAAAAAD8/7nhhhv+6NixY8dmZmZm8vl8fnh4ePiv//qv//pzn/vc/pqamngQBOEgCEr27Nmz5y/+4i/+y5NPPvnkm2+++WZfX1/fxMTExPz8/Hw2m82m0+l0IpFIXLp06dKFCxcuvPDCCy/87d/+7d/ed9999zU3NzcFH+7wjTY2Nq549NFHv/Xyyy+fmpubm8vlcrn29vb2P//zP/+z2trahitbDQAAAAAAAIDPqJ07d27/+7//+7+/dOnSpVwul+vq6ur6y7/8y/+2devWrUEQFAZBEFqzZs36P/uzP/vPJ06cODE4ODiYTqfT+Xw+v/Q75PP5fCKRSJw9e/bsd7/73e8ePnz4cFVV1bIgCELxeLz6vvvuu+/48ePHE4lEYnFxcfH1119//etf//rXly1bVnWFywIAwG8RudIDAAAAAAD+bWvWrFn/9a9//ZE777zzSw0NDQ2XL1++/OMf//jHjz322PfPnTvXEQRBwcGDB/d/+9vf/vZXvvKVr2zfvn17RUVFRSQSiQRBEExOTk62t7d/cO7cuXNnz549193d3X358uXRXC6XKykpKYlGo9GioqKi2tra2nXr1q1bu3btmnA4HB0fH788Ojo6Njw83D87O5tqampqXL58eWNdXV1deXl5+eTk5MTly5eH5ufnF69wiQAA+A3RKz0AAAAAAODfFDt48OANR44cub2pqakpmUwmjx8/fvyJJ554/Ny5c93Lli2L33bbbbc8+OCDD+3bt29fdXV1dTgcDk9PT0+3tbW99+qrr75+7ty5c2NjY5eSyeTs/Px8OhKJhEtLS2MVFRWVq1atWnPdddft2bt3796VK1euLC8vL9+3b9/namtr6xobG5t+8pOfPPnuu+9e+MUvfvFCWVlZPB6PL9u6devWvXv37h0eHh7u6urqnJycPB8EQe5KFwoAAAAAAADgqrZz587tP/jBD36QSCQSS0tLS88999xzt9xyyxeCICgJgqDkrrvuuvu555577tf3Ai8sLCy89dZbb33nO9/5zo033njjR3f6xoIPTwEM/0aLVFZWlm/ZsuWahx566KtPPPHEEyMjIyPZbDabyWQyPT09PX/1V3/13zdu3LgxCILomjVrWr7zne/818HBwcF8Pp9va2tre/TRR78Vj8err1R9AAD4tzkCGgAAAACuMjU1NfEjR4586Z577rm7rq6urr+/v/9HP/rRj06cOPFcKpVK7N+/f/e3vvWtb11//fXXl5eXl8/MzMw8//zzz//DP/zDd48dO/b02bNn2xOJxOKKFSuq1q5du3rbtm1bt23btn3dqCC6AQAAGyVJREFUunVrq6urqwsLC4vm5+fnBgYGRkZGRrovXLjQmUwmZ+vq6mqrqqqqKioqKmpqaqpnZmYSfX193YODg2OhUCi7YsWKlubm5ubKysrKTCaT7ezs/GB4ePhyEAT5K10zAAA+JAAGAAAAgKvMli1btt9///3379q1a1ckEomcOHHixOOPP/6jrq6ui2vWrFnz8MMPf/Xw4cOHa2traxOJROL48ePH/+7v/u7vXnvttZfHxsYmm5ub6w4dOnTjbbfddvtNN91086FDhw7dcMMNN+zdu3fP1q1bt27btq11xYoVzfl8PjczMzPW2dk53NfX1zU7O5tqbm5uqqmpqamsrKwsLS0tGR0dvTw6Oto/ODg4UVZWVrxly5Yt9fX19QUFBdHh4eGhgYGB7tnZ2bkrXTMAAD7kDmAAAAAAuMps2rRp05YtW7bEYrFYV1dX16lTp17q6urqDYKg4MYbbzzwxS9+8Yv19fX16XQ6/eqrr7762GOP/Y+TJ0+eqaqqilx77bW7br755oMHDx68acOGDRvKysrKCgsLC6PRaDSfz+czmUwmnU6nR0dHR1tbW7c+//zzz585c+Z0b2/v8D//8z8/Xf6hZS0tLSt37969+8iRI0c++OCDznPnzrWfOXPmzJtvvvlmXV1dXVNTU9OOHTt2/OIXvzgRBMHYla4ZAAAfsgMYAAAAAK4i8Xi8+ujRo0duvPHGG0tLS0tfeeWVV5566qmnuru7+3fu3LnxgQceuH/v3r17S0pKSs6fP3/+hz/84Q9PnTr14uzsbOZzn/vcdY888shXjxw5cvuWLVu2RKPR6PDw8HBXV1fn+fPn2wcGBgZnZ2dnS0pKSpqamppWrly5sqWlpSUIgmB0dHSkr6/v0vz8fKKurq5u9erVq8vLy8sjkUhkaGhoqLu7u3t+fj5RXV1ds2PHjh21tbW1MzMzM+fPn2/r6ekZCYIge4VLBwBAYAcwAAAAAFxVNm/evHrDhg3ri4uLi5PJZLK9vf2DoaGhgSAIctdcc83WXbt27S4pKSmZmpqaOnXq1EsvvfTSy5cuXZrasmXLhqNHjx695ZZbvlBTU1Nz6dKlS2+88cYbb7311pn+/v6BZDI5Ew6HC2pra2s3b968+cCBA9dv3rz5mj179uyJRqOR0dHRsenp6Wf7+vounDhx4sTmzZuv2blz547Vq1ev3rdv374XX3zxpZ6enr7Ozs7O4eHh4aampqbly5cv37Bhw6azZ8+2Xbp0aeFK1w4AAAEwAAAAAFxVWlpaVq9bt25dYWFhYWdnZ2d3d3fn/Px8sq6urmbz5s2b6+vr66PRaLSrq6vrlVdeeW1ycnKosbGx4vrrrz9w4MCBA/X19fXd3d3d//RP//T0v/zLv7zQ2dnZlUqlZqenp9O1tbXhhYWFora2tne6uro6jh49eseNN95445YtW1pvvfXWW/r6+vpOnz79bltb23tvv/32W2vXrl1TXV1dvW7durXr1q1b1dPTMzg0NDTU0dHRuXnz5s11dXV1mzZt2lRWVrYscAw0AMBVQQAMAAAAAFeR+vr6ul+HvAMDAwO9vb194+PjmX379q3asGHD+lgsFltaWlrq6urqOn/+/Pvj4+MLBw8e3HXrrbd+Yc2aNWsmJycnn3vuueeefvrpYxcvXuwcHx+fC4IgHwRBMDY2FgRBkDp37lxydHR0KpPJ5Kqrq6t37969e//+/Z9vb29v7+np6RsZGRk8e/Zs2+HDh79YU1NTs3z58uWbNm3a1NbW9u7Y2Nh4d3d3dyqVStXX19cvX768sbCwMHZFiwYAwL8KX+kBAAAAAAD/qrCsrCwei8VioVAoNDk5OTk1NTURBEGurq6uvqmpqamgoKBgcnJysqOjo3N0dPRyTU1NrLW1deu2bdu2FRcXF7///vvvP//8889/FP7OBkGQC4Jg6TdaemxsbOzVV1997aWXXjo1PT09tWLFihW7d+++dsWKFU2Tk5OL3d3dvQMDAwOLi4uLlZWVlStWrGgpKSkpTqVSs2NjY2OLi4uL0Wg0Go/Hy0pLS0sCa40AAFcFH2UAAAAAcJUoLy8vLSsrK4tGo9EgCIJUKpWanZ1NBkGQi8fjyyoqKioikUhkcnJy8vLly6PpdHqxrKysetWqVasrKioqUqlU6v3333///Pnz7ePj46ngw7D3t8ldvHhxuK2t7d3BwcGhSCQSafpQc21tbcHU1NT0pUuXRhcXFxdLSkpKKioqKkOhUOH09PRCIpGYyWaz2VAoFIrFYrF4PB4PgqDgD1EjAAD+3wTAAAAAAHCVKCsrK43H4/FwOBzO5XK52dnZ2ZmZmVQQBPl4PF4aj8fjkUgkkkqlUslkMhmNRnOVlZXlVVVV1b/eGdzX13dxampqJvjo2OffYXFoaGhkaGhoKJ1Op+PxeLy2trYmnU4XLC4uzicSiUQ2m83GYrFYeXn5skgkEg2CIJ1MJmcXFxcXl5aWloqKioqWLVu2LHDdHADAVUEADAAAAABXiWg0WlBQUBANgiDI5/P5bDabiUajuSAIgkgkEi0oKCgIhUKhbDabTafTmVAotFRQUFBQVFRUGAqFQgsLCwupVCoVDoc/TvgbBEEQLC4uLszOzqZyuVwuGo1GCwsLC/P5fDifz+cymUwmn8/nI5FIpOBD4SAI8plMJpPNZnNLS0tLkUgkUlhYWFhTU2OtEQDgKuCjDAAAAACuErlcLp1Op9O/DlYLCgqK0ul0QRAEoXQ6nV5cXFzM5/P5wsLCwqKioqJcLheem5tLLywsLOTz+XxpaWlJeXn5slwuF/m4fRYXF5eUl5cvi0aj0Uwmk1lcXFwIh8P5UCgUjcViReFwOJzJZDLz8/ML2Ww2FwRBpLCwsKigoCD66zB6fn5+cXx8/GOHzgAAfHoEwAAAAABwlZidnU0lk8nZfD6fD4fD4dLS0tKKioqSIAjCqVRqLplMJvP5fL6kpKQkHo+X5fP58Nzc3PTExMR4NpvNVlZWVq1cuXJVfX19RRAEHycEjjU1NTU1Nzc3FxYWFiaTyeT4+PjYzMxMOhaLxcrKyuLRaDS6uLi4ODs7m8zlctkgCArj8XhZYWFhYSgUCqXT6cW5ublEEASZT7U4AAB8LAJgAAAAALhKTE9Pp1KpVDKXy+WCIAhKS0tL4/F4WRAE4WQyOTM9PT2dy+VydXV1dU1NTc0FBQWxnp6eie7u7u7x8fHx4uLi4u3bt29tbW3dWlVVVRoEQeijV4eC/3stMLxp06aWvXv37mlsbGzMZDKZvr6+i4ODgwNBEGRqampqmpubm4uLi4tTqVRqenp6Kp/PZyoqKori8Xg8Go1Gl5aWlubn5xeSyWQyCILsH6xQAAD8VgJgAAAAALh6ZJLJ5Oz8/Px8Pp/P19bW1tTW1tYFQRAZHh4e7u/v789kMpmysrKytWvXrmlpaWkMgiDb1tbW9vbbb789Ozs7u2nTps2HDh06tHLlytVBEBQEQRBs2LBh4913333njh07dgRBEAuCIFRfX1+zf//+P/r85z9/fXl5eXl3d3f3m2+++cbw8PBIeXl56fr169c0NDTUR6PR6OTk5GRPT0/fwsLCXFVV1bLly5c3xGKxWCaTySSTyeTs7Ox8EASOgAYAuAoIgAEAAADgKnLp0qWRoaGhoWw2m21paWlZtWrV6qqqqsKOjo6LnZ2dXQsLCwvhcDi8cePGja2tra1VVVVF58+fv3DixIlfdnR0dMRisVhVVVVVQUFBQRAEwapVq1bde++9X/6TP/mTP/na1772te3bt28OgqCwtLQ01tzc3LxixYoVs7Ozsy+//PLLp06denV0dHS6paWledu2bTvKy8srPhrTpc7Ozvbh4eFkZWVlzfr169eXlZWVTU9PTw8MDAykUqm5K1o0AAD+VfRKDwAAAAAA+F96e3t7urq6ultbW1ubmpqaNmzYsCEWi5VPTk5eunDhwoX+/v6B8vLy8tWrV6++/vrr/+jtt99+99y5c+2nT59+Y926dRsuXbp06eTJkyd7e3sHGxsb67/0pS996e67775r06ZNm1paWlZms9lMPp//4cWLF4feeeedd1577bXXQqFQ6Pnnn3++v7+/p6KiouTaa6+9dteuXbvi8Xh8enp6ur29vb2vr28gCIKgsbFxxdq1a9eVlpaWDg4ODnZ0dHyQyWSSV7puAAB8KHKlBwAAAAAA/C+Li4sLa9euXb9z586d5eXl5RMTExPt7e3n+vv7RzKZzOLq1atXbty4cWM8Ho+XlpaWTk1NTXZ1dfX09/ePJRKJsba2trZf/epXZ0KhUHDkyJHbHnrooYdaW1tbS0pKSuLxeLypqakxn88v9fT0dHd2dvb29/f3vvvuu++dPXv2V6Ojo7N79+7d+cADDzx47bXXXltSUlJy4cKFCz/+8Y+ffO+9996Nx+PxW2655aaDBw8eLC8vL29ra2t76qmnfnru3LnuIAhyV7p2AAAIgAEAAADgqrKwsJBuampq3LZt27aampqa4uLi4oGBgcH333+/fWRkZCIejxevX79+XW1tbW15eXl5WVlZ6eXLly+NjY31dnd3j/b29g4tLS1lDxw4cOM3v/nNb+zcuXNnSUlJSSgUCoXD4XA8Ho/X1tbWJpPJREdHx4W2traeZDI5ODIyMrNx48bV999//wNf+MIXvlBbW1s7MTEx8ctf/vKXP/vZz342MDAwun379i333nvvfa2tra3z8/Pzp06devnZZ599bmpqavxK1w0AgA8JgAEAAADg6hNev379uvXr16+vrKysXFhYWLx48WJnf3//cCqVmojFYqVr165dU/WRfD6f7+rq6h0eHh4NgiC3f//+fY8++uij+/fv3x+Px+OhUCj0ry8Oh8PLPjIxMTE+MDDQMzk5mWxubl5+11133XXPPffcs3r16tWZTCbz6quvvvrYY4891tXV1VZSUlJx9OjR244cOXJbfX19fU9PT8+xY8eOnTlz5lfpdNodwAAAV4nwlR4AAAAAAPB/Gh0d7Xn55Zdf7u3t7Q2FQqF9+/btPXDgwMEVK1ZU9fT0jPz85z//2cmTJ1+cmpqaymaz2bm5ubnFxcX5IAiC6667bvsDDzzw4Oc///nP/2b4+2tFRUVFO3bs2HHPPfd8ec+ePdcFQVCysLCQj0ajkeLi4uKlpaWl8+fPnz927Ng/vfPOO2+PjY1ldu3a1XrzzTff3NjY2DgzMzNz5syZM+++++47yWQy8QcvEAAAv5UdwAAAAABwlZmbm8uk0+m55ubmlo0bN26sqqqqisVihf39/QMXLlzoGxkZmUin06ni4uLi9vb29ieffPInnZ2d51avXr3q4YcffuT222+/vaGhoSESifyb63+hUChUWFhYWF1dXV1aWlo6Ozs70d/fPzg3NzdbUVFRmclk0k8//fTPnnnmmWcGBgZG1qxZs+r+++//ys0333xzZWVlZXt7+wdPPPHE46+//vqbi4uLqT90fQAA+O0EwAAAAABwFbp8+XIqHo8Xb9iwYX1dXV1dVVVVdUFBQdHk5ORwX1/f4OXLl0eHhoYunj59+sx7773XVl1dXfOVr3zlgbvvvvuulStXroxGo9H/1/tDoVCouLi4uKGhoaGgoKBoZGRkqLe3t6u3t/fiu+++2/bKK6+80tXVdbGpqan+y1/+8t133XXXXStXrlw5NTU1deLEiV8+/fTT/zw4ODgUBMHSH6gkAAB8DAJgAAAAALg65WZnZ2ei0WjhypUrW+rq6urq6+vrw+FwdGxsbLCnp2eov79/ZGhoaKSurm7Z0aNHv3T//fffv379+vVFRUVFH6eDUCgUKikpKamvr69fWlpa6ujo6Orv7+8cGhrqGRgYGKuvr684fPjwbQ8++OCD11xzzTXpdDr94osvnnz88ccf7+rqOjc3N7fwaRcBAIDfjwAYAAAAAK5S09PTqdHR0dHS0tLiVatWraqrq6traGhoSKVS8729vd0zMzNTtbW1RTfccMPNX/va1x7ZunXr1pKSkpLfp49QKBQqLS0traurq5ubm5s/e/bsB6Ojo5MVFRXxgwcP3vTII488vHv37t2RSCRy+vTp0z/4wQ++d/LkyVempqbc/QsAcBUKX+kBAAAAAAC/Vbajo6P7pz/96U9Pnjx5MplMJvP5fG5hYWEhk8lkgyCI7d69+8BDDz301e3bt+/4fcPfX4tEIpFVq1atuueee+45evTokfr6+ppoNJpbWlrKx2KxonA4HO7o6Og4duzYsRdffPHVRCIxHTj6GQDgqmQHMAAAAABc3fKLi4szly9fnp6bm5s/c+bMW88888wzIyMjYzfddNO+Rx999NEDBw4cqKioqAiFQqH/307C4XC4oqKiorKysmJ6enr6woULvTMzMxPZbHYpkUgknn322Wd//vOfPzs0NDQcBEHuE5wfAACfIAEwAAAAAFzl5ubmMtPT02MdHR1dbW1t7w0NDfW3trZu+cY3vvGNQ4cOHaqqqqoKh8P/7tP+otFotLq6ujoejy+bnJwcb29v7xwYGOi7cOHChXfeeedMT0/PUBAEmU9gSgAAfEoEwAAAAADwGTA/P58eGxubmpiYmGxpaVn51a9+9cHDhw8fbmhoaIhEIp/IOl8oFAoVFhYWVldXVxcVFRUNDQ0NDg8P93R0dAxPTU3NBEGQ/ST6AQDg0yMABgAAAIDPjnx9fX3NnXfeeee999775VWrVq0qKCgo+CQ7CIVCoVgsFquurq7O5XK5Dz74oHdsbGwscOwzAMBnggAYAAAAAD4jKisry2+99dYvPvzww1/dsmVLaywWi/177v39bUKhUKi0tLS0tra2Np1Op/v7+y/OzMwkgyBY+qT7AgDgkyUABgAAAIDPhuKbb7754De+8Y1vXnfdddeVlZWVfRrh76+Fw+HwsmXLli1fvrwhnU4vDg4O9iYSidlPqz8AAD4Z0Ss9AAAAAADgd4quWbOmtrq6urK/v7//mWeeSYTD4d8Z/kYikUhRUVFRcXFxcWFhYUE+n8/Pz88vLCwsLGQymczS0tLv3NGbTqfTBQUF0ZqamtqBgYHJIAgWPpEZAQDwqfjU/iEIAAAAAHxioo2NjRUVFRX1JSUlpdFo9GOt64XD4XBRUVFhUVFRLBKJRHO53FIul1ucm5tbzGaz2VAo9LGOdF5YWFicmJi4PDAwMB4EQfrfNRMAAD5VAmAAAAAAuPqFgg+vcwsHv/+aXuh/e27pN9rvI/dRcw8wAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPzP9uCQAAAAAEDQ/9dusAMAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPAEowLwBDwlNZQAAAAASUVORK5CYII=';
+const ikonPutih = {};
+function putihkan(im,L){
+  const kunci = im.src + L.W;
+  if(ikonPutih[kunci]) return ikonPutih[kunci];
+  const k = document.createElement('canvas'); k.width = L.W; k.height = L.H;
+  const g = k.getContext('2d');
+  for(let i=0;i<3;i++) g.drawImage(im,0,0,L.W,L.H);   // ditumpuk supaya lebih tegas
+  g.globalCompositeOperation = 'source-in';
+  g.fillStyle = '#fff'; g.fillRect(0,0,L.W,L.H);
+  return ikonPutih[kunci] = k;
+}
+
+function gambarAir(c,W,H){
+  const L = tataAir();
+  c.imageSmoothingQuality = 'high';
+  c.drawImage(lapisAir(W,H,L),0,0);
+  c.save();
+  c.scale(W/L.W, H/L.H);
+  const [tx,ty,tw,jarakArtis] = L.teks;
+  teksAir(c, judul.textContent, tx, ty, tw, '700 '+L.font[0]+'px Arial, sans-serif', '#fff');
+  teksAir(c, artis.textContent, tx, ty+jarakArtis, tw, '400 '+L.font[1]+'px Arial, sans-serif', '#a0a0a0');
+
+  const [ex,ey,langkah,tebal] = L.eq;
+  specNilai.forEach((v,i) => {
+    const t = Math.max(8, v/SPEC_MAX_PX*56);
+    isiKotak(c, ex+i*langkah, ey-t/2, tebal, t, tebal/2, 'rgba(255,255,255,.9)');
+  });
+
+  const [px,py,pw,ph] = L.prog;
+  const {s,e} = rentang();
+  const maju = e > s ? Math.min(1, Math.max(0, (audio.currentTime - s)/(e - s))) : 0;
+  garisAir(c,px,py,pw,ph,maju,'#fff');
+  c.font = '600 '+L.font[2]+'px Arial, sans-serif'; c.textBaseline = 'top';
+  c.fillStyle = 'rgba(255,255,255,.55)';
+  c.textAlign = 'left'; c.fillText(kiri.textContent, px, L.waktu);
+  c.textAlign = 'right'; c.fillText(kanan.textContent, px+pw, L.waktu);
+
+  const [mx,cx,nx,cy] = L.ctrl;
+  c.fillStyle = c.strokeStyle = '#fff'; c.lineJoin = 'round'; c.lineWidth = 10;
+  c.fillStyle = c.strokeStyle = '#fff';
+  segitiga(c,mx-23,cy,40,48,-1); segitiga(c,mx+23,cy,40,48,-1);
+  segitiga(c,nx-23,cy,40,48,1);  segitiga(c,nx+23,cy,40,48,1);
+  c.fillStyle = c.strokeStyle = '#fff';
+  const [jw,jg,jh] = L.jeda;
+  isiKotak(c,cx-jg/2-jw,cy-jh/2,jw,jh,6,'#fff'); isiKotak(c,cx+jg/2,cy-jh/2,jw,jh,6,'#fff');
+
+  const [vx,vy,vw,vh] = L.vol;
+  garisAir(c,vx,vy,vw,vh,volume,'rgba(255,255,255,.92)');
+  ikonVolumeAir(c,L,vy+vh/2);
+
+  const [lx,ly] = L.pil;
+  isiKotak(c,lx-120,ly-43,240,87,43,'rgba(255,255,255,.12)');
+  c.font = '600 36px Arial, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle';
+  const tegak = currentAspect === '9:16';
+  const foto = tegak ? fotoTegak : fotoDatar;
+  // foto seukuran layar penuh dan transparan, posisinya ikut dari foto
+  if(foto.complete && foto.naturalWidth) c.drawImage(foto, 0, 0, L.W, L.H);
+  c.textAlign = 'left'; c.fillStyle = 'rgba(255,255,255,.75)'; c.fillText('AirPlay', lx - 28, ly + 2);
+  c.restore();
+}
+
+// Area sentuh disesuaikan dengan gambar
+function aturAir(){
+  wadah.classList.toggle('air', isAir);
+  const L = tataAir(), [mx,cx,nx,cy] = L.ctrl;
+  const taruh = (id,x,y,w,h) => {
+    const st = document.getElementById(id).style;
+    if(!isAir){ st.left = st.top = st.width = st.height = st.transform = ''; return; }
+    st.left = x/L.W*100+'%'; st.top = y/L.H*100+'%';
+    st.width = w/L.W*100+'%'; st.height = h/L.H*100+'%'; st.transform = 'none';
+  };
+  taruh('play', cx-70, cy-65, 140, 130);
+  taruh('airMundur', mx-75, cy-55, 150, 110);
+  taruh('airMaju', nx-75, cy-55, 150, 110);
+  taruh('progArea', L.prog[0], L.prog[1]-30, L.prog[2], 78);
+  taruh('volArea', L.vol[0], L.vol[1]-30, L.vol[2], 78);
+}
+
+function lompat(detik){
+  const {s,e} = rentang();
+  if(sedangMerekam || e <= s) return;
+  audio.currentTime = Math.min(e - 0.1, Math.max(s, audio.currentTime + detik));
+  update();
+}
+document.getElementById('airMundur').addEventListener('click', () => lompat(-10));
+document.getElementById('airMaju').addEventListener('click', () => lompat(10));
+
+function loopAir(){
+  if(isAir && !sedangMerekam){
+    // ukuran canvas ikut piksel asli layar HP supaya tajam (maksimal ukuran dasar)
+    const L = tataAir(), lebarLayar = airCanvas.clientWidth * (window.devicePixelRatio || 1);
+    const w = Math.min(L.W, Math.round(lebarLayar) || L.W), h = Math.round(w * L.H / L.W);
+    if(airCanvas.width !== w || airCanvas.height !== h){ airCanvas.width = w; airCanvas.height = h; }
+    gambarAir(airCanvas.getContext('2d'), w, h);
+  }
+  requestAnimationFrame(loopAir);
+}
+requestAnimationFrame(loopAir);
+
+update();
+
+/* ===== EDITOR GELOMBANG: potong lagu + volume ===== */
+const edKanvas = document.getElementById('edKanvas');
+const RATA = () => [{x:0,v:1},{x:.2,v:1},{x:.8,v:1},{x:1,v:1}];
+let titik = RATA(), puncak = null, edSeret = null, edKunci = '', urutanGelombang = 0, envNode = null;
+let zoom = 1, awalLihat = 0;          // 1 = seluruh lagu
+const jari = new Map();
+function lihat(d){
+  zoom = Math.min(Math.max(1, d/5), Math.max(1, zoom));   // paling dekat: 5 detik
+  const panjang = d/zoom;
+  awalLihat = Math.min(d - panjang, Math.max(0, awalLihat));
+  return { a: awalLihat, panjang };
+}
+// perbesar dengan waktu "pusat" tetap di posisi layar yang sama
+function setZoom(z, pusat, bagian){
+  const d = audio.duration;
+  if(!Number.isFinite(d) || d <= 0) return;
+  zoom = Math.min(Math.max(1, d/5), Math.max(1, z));
+  awalLihat = pusat - bagian*d/zoom;
+  lihat(d);
+}
+function zoomTombol(kali){
+  const d = audio.duration, v = lihat(d), t = audio.currentTime;
+  const pusat = (t >= v.a && t <= v.a + v.panjang) ? t : v.a + v.panjang/2;
+  setZoom(zoom*kali, pusat, .5);
+}
+document.getElementById('edBesar').addEventListener('click', () => zoomTombol(2));
+document.getElementById('edKecil').addEventListener('click', () => zoomTombol(.5));
+document.getElementById('edSemua').addEventListener('click', () => { zoom = 1; awalLihat = 0; });
+const ED_PAD = 14, ED_ATAS = 14, ED_BAWAH = 34;
+
+function volumeDi(t){
+  const {s,e} = rentang();
+  if(e <= s) return 1;
+  const x = Math.min(1, Math.max(0, (t - s)/(e - s)));
+  for(let i = 1; i < 4; i++){
+    const a = titik[i-1], b = titik[i];
+    if(x <= b.x) return b.x > a.x ? a.v + (b.v - a.v)*(x - a.x)/(b.x - a.x) : b.v;
+  }
+  return titik[3].v;
+}
+
+function ukuranEd(){
+  const W = edKanvas.clientWidth, H = edKanvas.clientHeight, d = Number.isFinite(audio.duration) ? audio.duration : 0;
+  const {s,e} = rentang();
+  const v = d ? lihat(d) : { a:0, panjang:1 };
+  const keX = t => ED_PAD + (t - v.a)/v.panjang*(W - 2*ED_PAD);
+  const keT = x => v.a + (x - ED_PAD)/(W - 2*ED_PAD)*v.panjang;
+  const xs = d ? keX(s) : ED_PAD, xe = d ? keX(e) : W - ED_PAD;
+  const tinggi = H - ED_ATAS - ED_BAWAH;
+  const pos = titik.map(p => ({ x: xs + p.x*(xe - xs), y: ED_ATAS + (1 - p.v)*tinggi }));
+  return { W, H, d, s, e, xs, xe, tinggi, pos, keX, keT, v };
+}
+
+function gambarEd(){
+  const u = ukuranEd(), r = Math.min(2, window.devicePixelRatio || 1);
+  if(!u.W) return;
+  const kunci = [u.W, u.v.a, u.v.panjang, u.d, u.s, u.e, urutanGelombang, !!puncak, audio.currentTime.toFixed(2), JSON.stringify(titik)].join();
+  if(kunci === edKunci) return;
+  edKunci = kunci;
+  edKanvas.width = u.W*r; edKanvas.height = u.H*r;
+  const c = edKanvas.getContext('2d');
+  c.scale(r, r);
+  const tengah = ED_ATAS + u.tinggi/2;
+  const n = Math.floor((u.W - 2*ED_PAD)/3);
+  for(let i = 0; i < n; i++){
+    const x = ED_PAD + i*3;
+    let p = .03;
+    if(puncak && u.d){
+      const j0 = Math.max(0, Math.floor(u.keT(x)/u.d*puncak.length));
+      const j1 = Math.min(puncak.length, Math.max(j0 + 1, Math.ceil(u.keT(x + 3)/u.d*puncak.length)));
+      p = 0;
+      for(let j = j0; j < j1; j++) p = Math.max(p, puncak[j]);
+    }
+    const h = Math.max(2, p*u.tinggi);
+    c.fillStyle = (x >= u.xs && x <= u.xe) ? '#aab4c8' : '#424957';
+    c.fillRect(x, tengah - h/2, 2, h);
+  }
+  if(!u.d){ c.fillStyle = '#fff'; c.font = '13px Arial'; c.textAlign = 'center'; c.fillText('Lagu belum terbaca. Pilih lagu dulu di atas.', u.W/2, 24); return; }
+  c.fillStyle = '#fff';
+  c.fillRect(u.keX(audio.currentTime) - .5, ED_ATAS, 1, u.tinggi);
+  // garis awal & akhir + pegangan bawah
+  [u.xs, u.xe].forEach(x => {
+    c.fillRect(x - 1.5, 4, 3, u.H - 8);
+    c.beginPath(); c.arc(x, u.H - 13, 11, 0, 7); c.fill();
+  });
+  // garis volume + titik kuning
+  c.strokeStyle = c.fillStyle = '#d4f542'; c.lineWidth = 2;
+  c.beginPath(); u.pos.forEach((p,i) => c[i ? 'lineTo' : 'moveTo'](p.x, p.y)); c.stroke();
+  u.pos.forEach(p => { c.beginPath(); c.arc(p.x, p.y, 7, 0, 7); c.fill(); });
+}
+
+function geserEd(ev){
+  if(!edSeret || !bolehGeserLagu()) return;
+  const u = ukuranEd(), k = edKanvas.getBoundingClientRect();
+  const x = ev.clientX - k.left, y = ev.clientY - k.top;
+  if(edSeret.jenis === 'titik'){
+    const i = edSeret.i;
+    titik[i].v = Math.min(1, Math.max(0, 1 - (y - ED_ATAS)/u.tinggi));
+    if(i === 1 || i === 2){
+      const f = (x - u.xs)/Math.max(1, u.xe - u.xs);
+      titik[i].x = Math.min(titik[i+1].x, Math.max(titik[i-1].x, f));
+    }
+    infoPotong('Volume titik ' + (i+1) + ': ' + Math.round(titik[i].v*100) + '%');
+  } else if(edSeret.jenis === 'geser'){
+    if(Math.abs(x - edSeret.x) > 6) edSeret.pindah = true;
+    if(edSeret.pindah) awalLihat = edSeret.a - (x - edSeret.x)/(u.W - 2*ED_PAD)*u.v.panjang;
+  } else {
+    const t = Math.min(u.d, Math.max(0, u.keT(x)));
+    if(edSeret.jenis === 'awal') trimStart = Math.max(0, Math.min(t, u.e - 1));
+    else trimEnd = Math.min(u.d, Math.max(t, u.s + 1));
+    audio.currentTime = trimStart;
+    update(); infoPotong();
+  }
+}
+edKanvas.addEventListener('pointerdown', ev => {
+  const u = ukuranEd(), k = edKanvas.getBoundingClientRect();
+  const x = ev.clientX - k.left, y = ev.clientY - k.top;
+  if(!u.d || !bolehGeserLagu()) return;
+  jari.set(ev.pointerId, x);
+  edKanvas.setPointerCapture(ev.pointerId);
+  if(jari.size === 2){                       // cubit dua jari
+    const [p, q] = [...jari.values()];
+    edSeret = { jenis:'cubit', jarak: Math.max(20, Math.abs(p - q)), z: zoom, pusat: u.keT((p + q)/2) };
+    return;
+  }
+  let i = -1, dekat = 22;
+  u.pos.forEach((p,n) => { const j = Math.hypot(p.x - x, p.y - y); if(j < dekat){ dekat = j; i = n; } });
+  const ja = Math.abs(x - u.xs), jb = Math.abs(x - u.xe);
+  if(i >= 0 && y < u.H - 26) edSeret = { jenis:'titik', i };
+  else if(Math.min(ja, jb) < 26) edSeret = { jenis: ja <= jb ? 'awal' : 'akhir' };
+  else edSeret = { jenis:'geser', x, a: u.v.a, pindah: false };
+  if((edSeret.jenis === 'awal' || edSeret.jenis === 'akhir') && !audio.paused) audio.pause();
+});
+edKanvas.addEventListener('pointermove', ev => {
+  const k = edKanvas.getBoundingClientRect();
+  if(jari.has(ev.pointerId)) jari.set(ev.pointerId, ev.clientX - k.left);
+  if(edSeret && edSeret.jenis === 'cubit'){
+    if(jari.size < 2) return;
+    const [p, q] = [...jari.values()];
+    setZoom(edSeret.z*Math.abs(p - q)/edSeret.jarak, edSeret.pusat, ((p + q)/2 - ED_PAD)/(k.width - 2*ED_PAD));
+    return;
+  }
+  geserEd(ev);
+});
+['pointerup','pointercancel'].forEach(n => edKanvas.addEventListener(n, ev => {
+  jari.delete(ev.pointerId);
+  // ketuk tanpa geser = pindah posisi lagu
+  if(n === 'pointerup' && edSeret && edSeret.jenis === 'geser' && !edSeret.pindah){
+    const u = ukuranEd();
+    audio.currentTime = Math.min(u.e - .05, Math.max(u.s, u.keT(edSeret.x)));
+    update();
+  }
+  edSeret = null;
+}));
+
+document.getElementById('edFade').addEventListener('click', () => {
+  titik = [{x:0,v:0},{x:.2,v:1},{x:.8,v:1},{x:1,v:0}];
+});
+potongReset.addEventListener('click', () => { titik = RATA(); });
+
+async function muatGelombang(ambil){
+  const urutan = ++urutanGelombang;
+  puncak = null;
+  zoom = 1; awalLihat = 0;
+  try {
+    const buf = await ambil();
+    if(!buf || buf.byteLength > 25*1024*1024) return;   // file sangat besar: tanpa gambar, hemat memori
+    const OAC = window.OfflineAudioContext || window.webkitOfflineAudioContext;
+    const data = (await new OAC(1, 1, 8000).decodeAudioData(buf)).getChannelData(0);
+    if(urutan !== urutanGelombang) return;
+    const hasil = new Array(12000).fill(0), per = Math.max(1, Math.floor(data.length/12000));
+    for(let i = 0; i < 12000; i++)
+      for(let j = i*per; j < (i+1)*per && j < data.length; j++) hasil[i] = Math.max(hasil[i], Math.abs(data[j]));
+    const maks = Math.max(.01, ...hasil);
+    puncak = hasil.map(v => v/maks);
+    edKunci = '';
+  } catch(err){ /* gagal baca: garis potong & volume tetap bisa dipakai */ }
+}
+muatGelombang(async () => (await fetch('DJ.mp3')).arrayBuffer());
+document.getElementById('fileAudio').addEventListener('change', e => {
+  const f = e.target.files[0];
+  if(f) muatGelombang(async () => f.size > 25*1024*1024 ? null : f.arrayBuffer());
+});
+
+(function loopEd(){
+  if(envNode) envNode.gain.value = volumeDi(audio.currentTime);
+  if(!sedangMerekam) gambarEd();
+  requestAnimationFrame(loopEd);
+})();
+infoPotong();
 </script>
 </body>
-</html>
