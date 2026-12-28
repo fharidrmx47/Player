@@ -332,7 +332,7 @@ mask-image:linear-gradient(to right,rgba(0,0,0,calc(1 - var(--k,0))) 0%,#000 cal
 
   <div class="info-lagu">
     <div class="judul-lagu" id="judul">Still With You (Enapp Banget) - Fharid Rmx</div>
-    <div class="nama-artis" id="artis">Fharid Rmx</div>
+    <div class="nama-artis" id="artis">Fharidd Rmx</div>
     <div class="spectrum" id="spectrum">
       <span></span><span></span><span></span><span></span><span></span><span></span>
     </div>
@@ -382,7 +382,7 @@ mask-image:linear-gradient(to right,rgba(0,0,0,calc(1 - var(--k,0))) 0%,#000 cal
 <label for="inputJudul">Judul lagu</label>
 <input id="inputJudul" type="text" value="Still With You (Enapp Banget) - Fharid Rmx">
 <label for="inputArtis">Nama artis</label>
-<input id="inputArtis" type="text" value="Fharid Rmx">
+<input id="inputArtis" type="text" value="Fharidd Rmx">
 
 </div>
 <div class="tab aktif" data-tab="potong">
@@ -448,6 +448,7 @@ body{padding:0;display:flex;flex-direction:column;height:100vh;height:100dvh}
   <button type="button" data-tab="tampilan"><span>🎨</span>Tampilan</button>
   <button type="button" data-tab="ekspor"><span>📤</span>Ekspor</button>
 </nav>
+<script src="https://cdn.jsdelivr.net/npm/mp4-muxer@5.2.1/build/mp4-muxer.min.js"></script>
 <script>
 (function(){
   const panggung = document.getElementById('panggung'), w = document.getElementById('wadah');
@@ -1486,6 +1487,125 @@ const trackVideo = stream.getVideoTracks()[0];
       }
 
       frameRaf = requestAnimationFrame(renderCanvasFrame);
+    }
+
+    async function eksporPerFrame(vCfg, aCfg){
+      let batal = false, galat = null, venc = null, aenc = null;
+      const tombol = () => { batal = true; modalEkspor.classList.remove('aktif'); status.textContent = 'Ekspor dibatalkan.'; };
+      btnBatalEkspor.addEventListener('click', tombol);
+      const asli = HTMLMediaElement.prototype;
+      try {
+        status.textContent = 'Mengekspor (mode per frame)...';
+        const OAC = window.OfflineAudioContext || window.webkitOfflineAudioContext;
+        const pcm = await new OAC(2,1,44100).decodeAudioData(await (await fetch(audio.currentSrc || audio.src)).arrayBuffer());
+        const sr = 44100, L = pcm.getChannelData(0), R = pcm.numberOfChannels > 1 ? pcm.getChannelData(1) : L;
+        const akhir = Math.min(akhirPotong, pcm.duration), durasi = akhir - awalPotong;
+        const target = new Mp4Muxer.ArrayBufferTarget();
+        const muxer = new Mp4Muxer.Muxer({ target, fastStart:'in-memory',
+          video:{ codec:'avc', width:vCfg.width, height:vCfg.height },
+          audio:{ codec:'aac', sampleRate:sr, numberOfChannels:2 } });
+        venc = new VideoEncoder({ output:(c,m)=>muxer.addVideoChunk(c,m), error:e=>{ galat = e; } });
+        aenc = new AudioEncoder({ output:(c,m)=>muxer.addAudioChunk(c,m), error:e=>{ galat = e; } });
+        venc.configure(vCfg); aenc.configure(aCfg);
+        const jeda = () => new Promise(r => setTimeout(r, 0));
+
+        // Audio (ikut bar volume dan garis fade)
+        const awalS = Math.floor(awalPotong*sr), total = Math.floor(durasi*sr);
+        for(let i = 0; i < total && !batal && !galat; i += 4096){
+          const n = Math.min(4096, total - i), buf = new Float32Array(n*2);
+          const g = volume * volumeDi(awalPotong + i/sr);
+          for(let k = 0; k < n; k++){ buf[k] = L[awalS+i+k]*g; buf[n+k] = R[awalS+i+k]*g; }
+          const ad = new AudioData({ format:'f32-planar', sampleRate:sr, numberOfFrames:n, numberOfChannels:2, timestamp:Math.round(i/sr*1e6), data:buf });
+          aenc.encode(ad); ad.close();
+          while(aenc.encodeQueueSize > 8) await jeda();
+        }
+
+        // Spektrum: pengganti AnalyserNode (FFT 2048)
+        const N = 2048, halus = new Float32Array(N/2), re = new Float32Array(N), im = new Float32Array(N);
+        const isiFreq = t => {
+          const mulai = Math.floor(t*sr) - N;
+          for(let i = 0; i < N; i++){
+            const j = mulai + i, w = 0.42 - 0.5*Math.cos(2*Math.PI*i/N) + 0.08*Math.cos(4*Math.PI*i/N);
+            re[i] = j >= 0 && j < L.length ? (L[j]+R[j])/2*w : 0; im[i] = 0;
+          }
+          for(let i = 1, j = 0; i < N; i++){
+            let b = N >> 1; for(; j & b; b >>= 1) j ^= b; j ^= b;
+            if(i < j){ const x = re[i]; re[i] = re[j]; re[j] = x; }
+          }
+          for(let len = 2; len <= N; len <<= 1){
+            const sudut = -2*Math.PI/len;
+            for(let k = 0; k < len/2; k++){
+              const c = Math.cos(sudut*k), d = Math.sin(sudut*k);
+              for(let a = k; a < N; a += len){
+                const b = a + len/2, x = re[b]*c - im[b]*d, y = re[b]*d + im[b]*c;
+                re[b] = re[a]-x; im[b] = im[a]-y; re[a] += x; im[a] += y;
+              }
+            }
+          }
+          for(let i = 0; i < N/2; i++){
+            halus[i] = 0.5*halus[i] + 0.5*Math.hypot(re[i], im[i])/N;
+            freq[i] = Math.max(0, Math.min(255, 255*(20*Math.log10(halus[i] || 1e-9) + 90)/80));
+          }
+        };
+        const getAsli = analyser.getByteFrequencyData;
+        analyser.getByteFrequencyData = () => {};
+
+        let t = awalPotong;
+        Object.defineProperty(audio, 'currentTime', { configurable:true, get:()=>t, set:()=>{} });
+        try {
+          waktuLalu = 0;
+          specSt.forEach(x => { x.init = false; x.atas = 0; x.dip = 0; x.cool = 0; x.diam = 0; });
+          const jumlah = Math.ceil(durasi * pilihanFps);
+          for(let f = 0; f < jumlah && !batal && !galat; f++){
+            const vt = f / pilihanFps;
+            t = awalPotong + vt;
+            isiFreq(t);
+            animate(1000 + vt*1000);
+            mulaiJudul = performance.now() - vt*1000;
+            if(judulJalan){
+              const siklus = JEDA_JUDUL + judulJarak / KECEPATAN_JUDUL * 1000, u = (vt*1000) % siklus;
+              judulFrak = u < JEDA_JUDUL ? 0 : (u - JEDA_JUDUL) / (siklus - JEDA_JUDUL);
+            }
+            sedangMerekam = true;
+            nomorKirim = FRAME_AWAL_TANPA_KOREKSI; terakhirKirim = Infinity;
+            renderCanvasFrame();
+            cancelAnimationFrame(frameRaf);
+            sedangMerekam = false;
+            const vf = new VideoFrame(canvas, { timestamp:Math.round(vt*1e6), duration:Math.round(1e6/pilihanFps) });
+            venc.encode(vf, { keyFrame: f % (pilihanFps*2) === 0 }); vf.close();
+            do { await jeda(); } while(venc.encodeQueueSize > 4 && !galat);
+          }
+        } finally {
+          delete audio.currentTime;
+          analyser.getByteFrequencyData = getAsli;
+          audio.currentTime = awalPotong;
+          stopBars();
+        }
+        if(galat) throw galat;
+        if(batal) return;
+        await venc.flush(); await aenc.flush(); muxer.finalize();
+        link.href = URL.createObjectURL(new Blob([target.buffer], { type:'video/mp4' }));
+        link.download = `video-${isAir ? 'airglass-' : ''}${currentAspect.replace(':','-')}.mp4`;
+        link.style.display = 'inline-flex';
+        status.textContent = 'Ekspor selesai! Silakan unduh video.';
+      } finally {
+        btnBatalEkspor.removeEventListener('click', tombol);
+        [venc, aenc].forEach(x => { if(x && x.state !== 'closed') x.close(); });
+        sambungSpeaker();
+        try { gainNode.disconnect(dest); } catch(err){}
+        modalEkspor.classList.remove('aktif');
+        btn.disabled = false; stopBtn.disabled = true;
+      }
+    }
+
+    // ===== EKSPOR FRAME DEMI FRAME (WebCodecs) =====
+    if(window.VideoEncoder && window.AudioEncoder && window.Mp4Muxer){
+      const br = {sd:2500000, hd:5000000}[pilihanRes] || 8000000;
+      const vCfg = { codec:'avc1.64002A', width:targetWidth, height:targetHeight, bitrate:br, framerate:pilihanFps };
+      const aCfg = { codec:'mp4a.40.2', sampleRate:44100, numberOfChannels:2, bitrate:128000 };
+      let ok = false;
+      try { ok = (await VideoEncoder.isConfigSupported(vCfg)).supported && (await AudioEncoder.isConfigSupported(aCfg)).supported; } catch(err){}
+      if(ok){ await eksporPerFrame(vCfg, aCfg); return; }
     }
 
     // Pemanasan: gambar beberapa frame dulu (belum direkam)
