@@ -2518,8 +2518,21 @@ infoPotong();
       <div><b>🖼️</b>Gaya sendiri<small>Foto, judul, artis</small></div>
       <div><b>🎬</b>Jadi video<small>9:16 dan 16:9</small></div>
     </div>
+    
     <h3>3 langkah saja</h3>
     <ol><li>Buat proyek baru</li><li>Pilih lagu dan foto</li><li>Ekspor, lalu bagikan</li></ol>
+    <div style="margin:16px 0;padding:18px;border:1px solid #ffffff66;border-radius:18px;background:#ffffff0d;color:#fff;text-align:left;line-height:1.6;font-size:14px">
+      <b style="font-size:18px">⭐ Premium Rp5.000 / 30 hari</b>
+      <p style="margin:8px 0">Versi gratis memberi tulisan <b>Fharid Player</b> di videomu. Dengan Premium, tulisan itu hilang.</p>
+      <b>Cara pakai:</b>
+      <ol style="padding-left:20px;margin-top:4px">
+        <li>Di halaman edit, tekan <b>×</b> pada tulisan Fharid Player.</li>
+        <li>Tekan <b>Beli Premium</b>. WhatsApp terbuka dengan ID HP kamu.</li>
+        <li>Bayar sesuai petunjuk admin, lalu tunggu kodenya.</li>
+        <li>Tempel kode, lalu tekan <b>Aktifkan kode</b>.</li>
+      </ol>
+      <p style="margin-top:8px;color:#a7a3ad;font-size:12px">Kode hanya berlaku di HP kamu. Kalau aplikasi dihapus atau datanya dibersihkan, ID berubah, jadi hubungi admin.</p>
+    </div>
     <a class="info" href="https://whatsapp.com/channel/0029Vb8aeQk72WTy3X8OQZ1R" target="_blank" rel="noopener noreferrer">📢 Info Update<small>Ikuti saluran WhatsApp untuk versi terbaru</small></a>
   </section>
   <section id="hProyek" hidden>
@@ -2768,6 +2781,30 @@ buka.style.cssText='width:100%;margin-top:12px';
 buka.onclick=w.querySelector('b').onclick=function(){m.style.display='flex'};tutup.onclick=function(){m.style.display='none'};
 document.getElementById('fpBeli').onclick=function(){window.open('https://wa.me/6285591652979?text='+encodeURIComponent('Halo, saya mau premium 1 bulan (Rp5.000). ID HP: '+id),'_blank')};
 document.getElementById('fpAktif').onclick=function(){var k=document.getElementById('fpInput').value,e=sampai(k);if(e>Date.now()){exp=e;simpan('fpKode',k.trim());segar()}else document.getElementById('fpStatus').textContent='Kode salah atau sudah habis. ID HP: '+id};
+
+var kop=document.querySelector('#hBeranda .kop'),akun=document.createElement('button'),am=document.createElement('div');
+akun.type='button';akun.innerHTML='<svg width="24" height="24" viewBox="0 0 24 24" fill="#fff"><circle cx="12" cy="8" r="4.5"/><path d="M3.5 21c0-4.7 3.8-7 8.500-7s8.500 2.300 8.500 7z"/></svg>';
+akun.style.cssText='margin-left:auto;flex:none;width:46px;height:46px;border-radius:50%;padding:0;display:flex;align-items:center;justify-content:center;box-shadow:none;background:#ffffff14;color:#fff;border:2px solid #ffffff44';
+kop.appendChild(akun);
+var pita=document.createElement('div');
+pita.style.cssText='margin:0 0 14px;padding:12px 16px;border-radius:14px;background:#ffffff14;border:1px solid #ffffff66;color:#fff;font:700 14px Arial;text-align:center;cursor:pointer';
+kop.parentNode.insertBefore(pita,kop.nextSibling);
+pita.onclick=function(){akun.onclick()};
+function isiPita(){var ok=premium(),h=ok?Math.ceil((exp-Math.max(Date.now(),+ambil('fpJam')||0))/864e5):0;pita.textContent=ok?'👑 Premium kamu tinggal '+h+' hari lagi':'Akun gratis · ketuk untuk upgrade'}
+isiPita();setInterval(isiPita,3000);
+am.style.cssText='position:fixed;inset:0;z-index:100000;background:#000c;display:none;align-items:center;justify-content:center;padding:20px';
+document.body.appendChild(am);
+akun.onclick=function(){
+var ok=premium(),hari=ok?Math.ceil((exp-Math.max(Date.now(),+ambil('fpJam')||0))/864e5):0,tombol='width:100%;padding:13px;margin-top:10px;border:0;border-radius:12px;font-weight:700;';
+am.innerHTML='<div style="width:100%;max-width:340px;background:#17131a;border:1px solid '+(ok?'#ff2fb3':'#454953')+';border-radius:24px;padding:24px;text-align:center;color:#fff;font-family:Arial">'
++'<div style="font-size:44px">'+(ok?'👑':'👤')+'</div><h3 style="margin:8px 0">Akun Saya</h3><div style="color:#a7a3ad;font-size:13px">ID HP: '+id+'</div>'
++'<div style="margin:16px 0;padding:14px;border-radius:14px;background:#ffffff0d"><b>'+(ok?'PREMIUM':'GRATIS')+'</b>'
++(ok?'<div style="font-size:34px;font-weight:700;margin:6px 0">'+hari+' hari</div><div style="height:6px;border-radius:6px;background:#ffffff1f"><div style="height:6px;border-radius:6px;background:#ff2fb3;width:'+Math.min(100,hari/30*100)+'%"></div></div><div style="font-size:12px;color:#a7a3ad;margin-top:8px">Aktif sampai '+new Date(exp).toLocaleDateString('id-ID',{day:'numeric',month:'long',year:'numeric'})+'</div>':'<div style="font-size:13px;margin-top:6px">Video masih memakai watermark</div>')
++'</div><button id="fpAkunBeli" style="'+tombol+'background:#fff;color:#000">'+(ok?'Perpanjang Premium':'Upgrade ke Premium')+'</button><button id="fpAkunTutup" style="'+tombol+'background:#363b46;color:#fff">Tutup</button></div>';
+am.style.display='flex';
+document.getElementById('fpAkunTutup').onclick=function(){am.style.display='none'};
+document.getElementById('fpAkunBeli').onclick=function(){am.style.display='none';m.style.display='flex'};
+};
 segar();setInterval(segar,60000);
 })();
 </script>
