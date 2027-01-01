@@ -609,7 +609,8 @@ const GELAP = (() => {
     const [x1, x2, vy] = vol;
     c.fillStyle = c.strokeStyle = '#9a9a9a';
     [x1,x2].forEach(x => { c.beginPath(); c.moveTo(x-14,vy-7); c.lineTo(x-6,vy-7); c.lineTo(x+7,vy-18); c.lineTo(x+7,vy+18); c.lineTo(x-6,vy+7); c.lineTo(x-14,vy+7); c.fill(); });
-    for(let i = 0; i < level && i < 3; i++){ c.beginPath(); c.arc(x2+8, vy, 9+i*8, -.8, .8); c.stroke(); }
+    c.lineWidth = 2.5; c.lineCap = 'round';
+    for(let i = 0; i < level && i < 3; i++){ c.beginPath(); c.arc(x2+8, vy, 9+i*9, -.8, .8); c.stroke(); }
     return cv.toDataURL('image/png');
   }
   const tegak = n => ikon(1080,1920,[203,874,1477],n);
@@ -2540,8 +2541,8 @@ infoPotong();
   }
   const nanti = e => { if(e.target.closest('#beranda')) return; clearTimeout(tunda); tunda = setTimeout(simpan, 500); };
   ['input','change','click'].forEach(n => document.addEventListener(n, nanti, true));
-  const buka = id => { sessionStorage.setItem('buka', id); location.reload(); };
-  $('keBeranda').onclick = async () => { try{ await Promise.race([simpan(), new Promise(r => setTimeout(r, 2000))]); }catch(e){} sessionStorage.removeItem('buka'); location.reload(); };
+  const buka = id => { sessionStorage.setItem('buka', id); window.pindahHalaman(); };
+  $('keBeranda').onclick = async () => { try{ await Promise.race([simpan(), new Promise(r => setTimeout(r, 2000))]); }catch(e){} sessionStorage.removeItem('buka'); window.pindahHalaman(); };
   $('btnBaru').onclick = () => $('formBaru').style.display = 'grid';
   $('btnBuat').onclick = async () => {
     const id = Date.now();
@@ -2591,6 +2592,54 @@ infoPotong();
   setTimeout(() => $('splash')?.remove(), 2400);
   audio.addEventListener('loadedmetadata', () => { clearTimeout(tunda); tunda = setTimeout(simpan, 900); });
   window.addEventListener('load', muat);
+})();
+</script>
+<!-- ===== ANIMASI ===== -->
+<style>
+#tirai{position:fixed;inset:0;z-index:150000;background:#0b080c;display:flex;align-items:center;justify-content:center;opacity:0;visibility:hidden;transition:opacity .25s ease,visibility .25s}
+#tirai.tampil{opacity:1;visibility:visible}
+#tirai i{width:38px;height:38px;border-radius:50%;border:4px solid #ffffff33;border-top-color:#fff;animation:putar .8s linear infinite}
+.tab.aktif{animation:geserMasuk .28s ease-out}
+.panel h2{animation:pudarMasuk .3s ease}
+#hBeranda:not([hidden]),#hProyek:not([hidden]){animation:geserMasuk .3s ease-out}
+#formBaru{animation:naikForm .3s ease-out}
+.modal-ekspor.aktif{animation:pudarMasuk .25s ease}
+#navBawah button,#beranda button,.panel button{transition:background-color .25s,color .25s,border-color .25s,box-shadow .15s}
+#navBawah button.aktif span{animation:lompat .35s ease}
+@keyframes geserMasuk{from{opacity:0;transform:translateY(14px)}}
+@keyframes pudarMasuk{from{opacity:0}}
+@keyframes naikForm{from{transform:translateY(100%)}}
+@keyframes lompat{45%{transform:translateY(-6px) scale(1.18)}}
+</style>
+<div id="tirai"><i></i></div>
+<script>
+(() => {
+  const tirai = document.getElementById('tirai');
+  // tombol mengecil lalu membal saat dipencet
+  document.addEventListener('click', e => {
+    const el = e.target.closest('button, a.info, input[type=file]');
+    if(!el || el.classList.contains('tombol-play') || !el.animate) return;
+    el.animate([{scale:1},{scale:.92},{scale:1.03},{scale:1}], {duration:280, easing:'ease-out'});
+  }, true);
+  // masuk / keluar proyek: pudar dulu, baru muat ulang
+  window.pindahHalaman = () => {
+    sessionStorage.setItem('pindah', '1');
+    tirai.classList.add('tampil');
+    setTimeout(() => location.reload(), 280);
+  };
+  if(sessionStorage.getItem('pindah')){
+    sessionStorage.removeItem('pindah');
+    document.getElementById('splash')?.remove();
+    tirai.style.transition = 'none';
+    tirai.classList.add('tampil');
+    const mulai = Date.now();
+    const cek = () => {
+      const siap = document.readyState === 'complete' && (!sessionStorage.getItem('buka') || document.getElementById('beranda').style.display === 'none');
+      if(!siap && Date.now() - mulai < 3000) return setTimeout(cek, 60);
+      setTimeout(() => { tirai.style.transition = ''; tirai.classList.remove('tampil'); }, 200);
+    };
+    cek();
+  }
 })();
 </script>
 </body>
